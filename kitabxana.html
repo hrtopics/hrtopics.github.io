@@ -30,7 +30,23 @@
 .book b{margin-top:auto;color:#304ee2}
 .book span{font-size:14px;color:#526080}
 </style>
-<p>21 kitabı ingilis dilində pulsuz oxuyun. Kitablar yeni vərəqdə açılır. Xarici nəşrlərdəki hüquqi nümunələr aid olduqları ölkələrə aiddir.</p>
+<style>
+.shelf{display:flex;width:47%;flex:none;align-items:center;padding:12px 6px}
+.shelf a{position:relative;width:37%;flex:none;transform:rotate(-6deg);border-radius:5px;box-shadow:0 9px 22px #12234938;transition:transform .2s;overflow:hidden;background:#172b64;color:white}
+.shelf a+a{margin-left:-6%;transform:rotate(1deg)}
+.shelf a:last-child{transform:rotate(6deg)}
+.shelf a:hover,.shelf a:focus-visible{z-index:3;transform:translateY(-8px) scale(1.06)}
+.shelf img{width:100%;display:block;height:auto}
+.shelf .middle{aspect-ratio:2/3;container-type:inline-size;z-index:1}
+.middle strong{display:block;padding:13% 7%;font-size:11cqw;line-height:1.1;border-bottom:10cqw solid #ffcc51}
+.middle img{position:absolute;inset:0;height:100%;object-fit:contain;background:#172b64}
+@media(max-width:700px){.shelf{width:100%;margin-bottom:18px}}
+</style>
+<div class="album"><div class="shelf"><a href="https://pressbooks.ccconline.org/humanresourcemanagement/" title="Human Resource Management" aria-label="Human Resource Management" target="_blank" rel="noopener noreferrer"><img src="images/hrm.jpg" alt="Human Resource Management" ></a>
+<a href="https://pressbooks.bccampus.ca/hrm1stcanadianedition/" title="Introduction to Human Resource Management – First Canadian Edition" aria-label="Introduction to Human Resource Management – First Canadian Edition" target="_blank" rel="noopener noreferrer" class="middle"><strong>Introduction to Human Resource Management</strong><img src="https://pressbooks.bccampus.ca/hrm1stcanadianedition/wp-content/uploads/sites/118/2017/05/Cover.png" alt="Introduction to Human Resource Management – First Canadian Edition" onerror="this.remove()"></a>
+<a href="https://pressbooks.library.torontomu.ca/practicalbusinesscommunication/" title="Practical Business Communication for Knowledge Workers: From Job Application to Promotion" aria-label="Practical Business Communication for Knowledge Workers: From Job Application to Promotion" target="_blank" rel="noopener noreferrer"><img src="images/communication.jpg" alt="Practical Business Communication for Knowledge Workers: From Job Application to Promotion" ></a>
+</div><div><small>21 kitab · İngilis dilində</small><h3>HR kitabxanası</h3><p>Kitabı oxumaq üçün üz qabığına klikləyin.</p><a class="btn" href="#catalog">Bütün kitablara bax ↓</a></div></div>
+<p id="catalog">21 kitabı ingilis dilində pulsuz oxuyun. Kitablar yeni vərəqdə açılır. Xarici nəşrlərdəki hüquqi nümunələr aid olduqları ölkələrə aiddir.</p>
 <div class="filters"><input type="search" id="findBook" placeholder="Kitab, müəllif və ya açar söz…" aria-label="Kitab axtar"><select id="subject" aria-label="Mövzu"><option value="">Bütün mövzular</option><option>HR idarəetməsi</option><option>Liderlik</option><option>Ünsiyyət</option><option>Təşkilati davranış</option><option>Karyera</option></select></div><div id="count" role="status">21 kitab</div><div id="books">
 <a class="book" style="--ink:#304ee2" data-topic="HR idarəetməsi" href="https://pressbooks.bccampus.ca/hrm1stcanadianedition/" target="_blank" rel="noopener noreferrer"><small>01 · HR idarəetməsi</small><h3 lang="en">Introduction to Human Resource Management – First Canadian Edition</h3><span>Zelda Craig</span><p>İşə qəbuldan əməkdaşların inkişafına qədər HR proseslərini öyrənin.</p><b>Onlayn oxu ↗</b></a>
 <a class="book" style="--ink:#304ee2" data-topic="HR idarəetməsi" href="https://ecampusontario.pressbooks.pub/humanresourcesmgmt/open/download?type=pdf" target="_blank" rel="noopener noreferrer"><small>02 · HR idarəetməsi</small><h3 lang="en">Human Resources Management - 3rd Edition</h3><span>Debra Patterson</span><p>İş təhlili, namizəd seçimi və performansın qiymətləndirilməsi üzrə dərslik.</p><b>PDF-i aç ↗</b></a>

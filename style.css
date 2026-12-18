@@ -251,3 +251,11 @@ label input,label select{margin-top:8px;font-weight:400}
 #posts p{white-space:pre-wrap}
 @media(max-width:1120px){header{flex-wrap:wrap;gap:18px}nav{order:3;width:100%}}
 @media(max-width:740px){nav{justify-content:flex-start;gap:14px 19px}.filters,.bio{align-items:stretch;flex-direction:column;gap:10px}.bio b{align-self:flex-start}.filters select{max-width:none}.box{padding:20px}.jump{margin:12px 4px;font-size:14px}.panel{gap:12px}}
+@media(max-width:1300px){header{flex-wrap:wrap;gap:18px}nav{order:3;width:100%}}
+.album{display:flex;align-items:center;gap:5%;background:#e3eaff;padding:36px;border-radius:22px;margin-bottom:20px}
+.sheets{display:flex;align-items:center;width:47%;flex:none;padding:8px}
+.sheets img{width:38%;height:auto;border-radius:8px;box-shadow:0 6px 18px #11224422;transform:rotate(-5deg)}
+.sheets img+img{margin-left:-8%;transform:rotate(1deg)}
+.sheets img:nth-child(3){transform:rotate(6deg)}
+.album h3{font-size:clamp(24px,3vw,38px);overflow-wrap:anywhere}
+@media(max-width:700px){.album{display:block;padding:22px}.sheets{width:100%;margin-bottom:24px}footer{gap:14px}}

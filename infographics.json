@@ -1,0 +1,7 @@
+---
+layout: null
+---
+[
+{% for f in site.static_files %}{% assign parts = f.path | split: '/' %}{% if parts[1] == 'images' and f.name == 'index.html' %}{{ f.path | jsonify }},{% endif %}{% endfor %}
+{% for f in site.pages %}{% if f.url contains '/images/' and f.name == 'index.html' %}{{ f.url | jsonify }},{% endif %}{% endfor %}
+null]

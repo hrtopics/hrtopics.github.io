@@ -3,16 +3,19 @@
 <meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>HR Topics | İnsan resursları</title>
-<link rel=stylesheet href="style.css">
+<link rel=stylesheet href="style.css?v=2">
+<script defer src="hr.js"></script>
 <body>
 <header>
 <a class=logo href="./"><b>HR</b> Topics</a>
 <nav>
 <a href="#articles">Məqalələr</a>
-<a href="#library">Resurslar</a>
+<a href="#calc">Kalkulyatorlar</a>
+<a href="#quiz">Testlər</a>
+<a href="#library">Kitabxana</a>
 <a href="#courses">Təlimlər</a>
 <a href="#case-studies">Analizlər</a>
-</nav>
+<a href="#about">Haqqımda</a></nav>
 <a class=contact href="#contact">Əlaqə ↗</a>
 </header>
 <main>
@@ -20,7 +23,7 @@
 <div><small>İnsan resursları platforması</small>
 <h1>İnsanlara yatırım,<br><em>gələcəyə yatırım.</em></h1>
 <p>HR mütəxəssisləri və rəhbərlər üçün Azərbaycan dilində məqalələr, təlimlər və praktik resurslar.</p>
-<a class=btn href="#articles">Məqalələri oxu　↓</a>
+<a class=btn href="#articles">Məqalələri oxu　↓</a> <a class=jump href="#calc">HR alətləri ↘</a>
 </div>
 <svg viewBox="0 0 540 425" aria-hidden="true"><defs><path id="face" d="M0 380V132A111 111 0 0 1 222 132L252 185Q256 195 245 195H222V232Q222 259 195 259H163V298Q210 309 237 380Z"/></defs>
 <circle cx="335" cy="172" r="157" fill="#ffcc51"/><g stroke="#17244a" fill="none"><circle cx="290" cy="214" r="200" stroke-dasharray="3 6"/><path d="M26 381H520M31 340L375 8" /></g>
@@ -31,6 +34,9 @@
 </div>
 <section id=articles>
 <h2>Məqalələr</h2>
+<div class=filters><input type=search id=search aria-label="Məqalə axtar" placeholder="Başlıq və ya mövzu üzrə axtar…"><select id=category aria-label="Mövzu"><option value="">Bütün mövzular</option></select></div>
+<p id=empty hidden role=status>Uyğun məqalə tapılmadı. Mövzunu dəyişin və ya axtarışı təmizləyin.</p>
+<div id=posts></div>
 <div class=grid>
 <a class=card href="./blog/insan-resurslarinin-teskilati-idareetmede-istirak-seviyyesi.html">
 <svg viewBox="0 0 220 220"><rect x="30" y="130" width="68" height="68" fill="#102147"/><rect x="58" y="102" width="68" height="68" fill="#304fee"/><rect x="86" y="74" width="68" height="68" fill="#ff714e"/><rect x="114" y="46" width="68" height="68" fill="#ffcf51"/>
@@ -46,8 +52,24 @@
 </div></a>
 </div>
 </section>
+<section id=calc>
+<h2>HR kalkulyatorları</h2>
+<div class="grid panel">
+<div class=box><label>Göstərici<select id=metric></select></label><div id=fields></div>
+<button id=example>Nümunəni göstər</button> <button id=clear>Təmizlə</button></div>
+<div class=result><small id=measure></small><output id=value aria-live=polite></output>
+<p id=formula></p><p id=note></p></div></div></section>
+<section id=quiz><h2>HR testləri</h2>
+<div class=box><label>Test seçin<select id=topic><option>HR analitikası</option><option>Liderlik və idarəetmə</option></select></label>
+<div id=question aria-live=polite></div></div></section>
 <section id=library>
-<h2>Resurslar</h2>
+<h2>HR kitabxanası</h2>
+<a class=row href="ders.html">Mini təqdimat · HR göstəricilərini necə şərh edək?<span>↗</span></a>
+<a class=row href="HR.xlsx" download>Excel şablonları · Aylıq göstəricilər və fərdi inkişaf planı<span>↓</span></a>
+<details><summary>Metodik bələdçi · Aylıq HR hesabatını necə hazırlamalı?</summary>
+<p>1. Ayın ilk və son günündə aktiv əməkdaşların sayını qeyd edin. Vakant ştatları saymayın. Ay ərzində işdən ayrılanları ayrıca hesablayın.</p>
+<p>2. Excel şablonunda hər ay üçün bir sətir doldurun. İşə qəbul xərclərinə elan, seçim və müsahibə üçün sərf olunan daxili və xarici xərcləri daxil edin.</p>
+<p>3. Nəticəni əvvəlki ayla və ötən ilin eyni dövrü ilə müqayisə edin. Məsələn, dövriyyə 4%-dən 6%-ə qalxıbsa, artım 2 faiz bəndidir. Ayrılma səbəblərini yoxlayıb bir tədbir və məsul şəxs müəyyən edin.</p></details>
 <a class=row href="https://www.shrm.org/certification/educational-resources/pages/shrm-competencies.aspx" target=_blank rel=noopener>SHRM • HR səriştələri<span>↗</span></a>
 <a class=row href="https://www.shrm.org/resourcesandtools/hr-topics/people/pages/default.aspx" target=_blank rel=noopener>SHRM • İnsanların idarə edilməsi<span>↗</span></a>
 <a class=row href="https://www.amazon.com/Leadership-Practice-Peter-G-Northouse/dp/1506362319" target=_blank rel=noopener>Peter G. Northouse • Leadership: Theory and Practice<span>↗</span></a>
@@ -78,6 +100,11 @@
 <p>Təlimdən əvvəl hər 100 hesabatdan 8-i, sonra isə 5-i düzəlişə qaytarılıbsa, səhv göstəricisi 3 faiz bəndi azalıb. Bu dəyişikliyi təlimlə əlaqələndirməzdən əvvəl iş yükünü, tapşırıqların çətinliyini və təlim keçməyən oxşar komandanın nəticələrini müqayisə edin.</p>
 </details>
 </section>
+<section id=about><h2>Haqqımda</h2>
+<div class="box bio"><b aria-hidden=true>TM</b><div><small>HR Topics · Müəllif</small>
+<h3>Tural Mustafazadə, aPHRi™</h3>
+<p>İnsan resurslarının idarə edilməsi sahəsində çalışıram. Qərbi Kaspi Universitetində biznes etikası və antiböhran idarəetmə fənlərini tədris edirəm.</p>
+<p>HR Topics-də işə qəbul, fəaliyyətin qiymətləndirilməsi və HR analitikası üzrə təcrübəmi bölüşürəm. Məqsədim HR mütəxəssislərinə gündəlik işlərində istifadə edə biləcəkləri Azərbaycan dilində alətlər təqdim etməkdir.</p></div></div></section>
 </main>
 <footer id=contact>
 <a class=logo href="./"><b>HR</b> Topics</a>

@@ -1,0 +1,35 @@
+<!doctype html><html lang="az"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Məqalə redaktoru | HR Topics</title><link rel=stylesheet href="style.css?v=2">
+<article><a href="./">← HR Topics</a><h1>Məqalə redaktoru</h1>
+<p>Burada yazdıqlarınız yalnız bu brauzerdə görünür. Yüklənən faylda cari ana səhifə və yeni məqalə olacaq. Saytda paylaşmaq üçün depo sahibi GitHub-da index.html faylını yeniləməlidir.</p>
+<form><label>Mövzu<input required maxlength=50></label><label>Başlıq<input required maxlength=160></label>
+<label>Mətn<textarea required rows=10></textarea></label>
+<button class=primary>index.html yüklə ↓</button></form>
+<p id=status role=status></p><div id=posts></div></article>
+<script>
+const form=document.querySelector('form'),posts=document.querySelector('#posts'),msg=document.querySelector('#status');
+function preview(){
+ const d=document.createElement('details'),s=document.createElement('summary');
+ d.open=true;d.append(s);
+ ['small','h3','p'].forEach((tag,i)=>{
+  const node=document.createElement(tag);node.textContent=form.elements[i].value.trim();
+  (i===2?d:s).append(node);
+ });
+ posts.replaceChildren(d);return d;
+}
+form.oninput=preview;
+form.onsubmit=async e=>{
+ e.preventDefault();
+ if([0,1,2].some(i=>!form.elements[i].value.trim())){msg.textContent='Bütün sahələri doldurun.';return}
+ try{
+ const r=await fetch('./index.html',{cache:'no-store'});if(!r.ok)throw Error();
+ const doc=new DOMParser().parseFromString(await r.text(),'text/html');
+ const item=preview().cloneNode(true);item.open=false;
+ doc.querySelector('#posts').prepend(item);
+ const a=document.createElement('a');a.download='index.html';
+ a.href=URL.createObjectURL(new Blob(['<!doctype html>\n',doc.documentElement.outerHTML],{type:'text/html;charset=utf-8'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ msg.textContent='Fayl hazırdır. Dərc etməzdən əvvəl son dəyişiklikləri yoxlayın.';
+ }catch{msg.textContent='Ana səhifə yüklənmədi. İnternet bağlantısını yoxlayın.'}
+};
+</script></html>

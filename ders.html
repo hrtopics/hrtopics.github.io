@@ -1,0 +1,15 @@
+<!doctype html><html lang="az"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>HR göstəricilərinin şərhi | HR Topics</title><link rel=stylesheet href="style.css?v=2">
+<article><a href="./#library">← HR kitabxanası</a>
+<div class=result aria-live=polite>
+<div><small>01 / 04 · Sual</small><h2>Hansı komanda daha çox işçi itirir?</h2><p>Bir ayda A komandasından 6, B komandasından isə 4 əməkdaş ayrılıb. Komandaların ölçüsü qərarınıza necə təsir edər?</p></div>
+<div hidden><small>02 / 04 · Hesab</small><h2>Saydan faizə keçək</h2><p>A komandasında orta işçi sayı 120, B komandasında 40 olub. A üçün 6 ÷ 120 = 5%, B üçün 4 ÷ 40 = 10%.</p></div>
+<div hidden><small>03 / 04 · Şərh</small><h2>B komandasında dövriyyə iki dəfə yüksəkdir</h2><p>A komandasında daha çox insan ayrılıb. B komandasının isə daha böyük hissəsi dəyişib. Kiçik komandada tək bir ayrılma göstəricini xeyli dəyişə bilər.</p></div>
+<div hidden><small>04 / 04 · Qərar</small><h2>Səbəbləri araşdırın</h2><p>Son altı ayı müqayisə edin. Müddətli müqaviləsi bitənləri könüllü ayrılanlardan ayırın. Çıxış müsahibələrindən təkrarlanan səbəbləri seçin və bir tədbirin nəticəsini izləyin.</p></div>
+</div>
+<button id=prev disabled>← Geri</button> <button class=primary id=next>İrəli →</button></article>
+<script>
+let i=0;const pages=document.querySelectorAll('.result div'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
+function go(n){pages[i].hidden=true;i=n;pages[i].hidden=false;prev.disabled=i===0;next.textContent=i===3?'Yenidən başla':'İrəli →'}
+prev.onclick=()=>go(i-1);next.onclick=()=>go((i+1)%4);
+</script></html>

@@ -1,161 +1,228 @@
-
+* {
+  box-sizing:border-box
+}
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f9f9f9;
-    color: #333;
-    margin: 0;
-    padding: 0;
+  margin:auto;
+  width:90%;
+  max-width:1220px;
+  background:#faf9f3;
+  color:#142044;
+  font:16px Arial,sans-serif
 }
-
-/* ========================= */
-/*          NAVBAR           */
-/* ========================= */
-
-nav {
-    background-color: #1a73e8;
-    padding: 15px 0;
-    text-align: center; /* Artıq sağ yox, mərkəz */
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+a {
+  text-decoration:none;
+  color:inherit;
+  font-weight:600
 }
-
-nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 25px;
-    font-weight: 600;
-    font-size: 16px;
-    position: relative;
-    transition: all 0.3s ease;
+a:hover,summary:hover,article a,em,.box a {
+  color:#304ee2
 }
-
-/* Hover effekti */
-nav a:hover {
-    color: #e8f0fe;
+header,footer,nav,.hero,.row,.card {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:28px
 }
-
-/* Alt xətt animasiyası */
-nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 0;
-    height: 2px;
-    background-color: white;
-    transition: width 0.3s ease;
+header,footer {
+  padding:25px 0;
+  border-bottom:1px solid #cccfcf
 }
-
-nav a:hover::after {
-    width: 100%;
+.logo {
+  font-size:28px;
+  letter-spacing:-1.4px;
+  margin-right:auto
 }
-
-/* ========================= */
-/*          HEADER           */
-/* ========================= */
-
-header {
-    background-color: #e8f0fe;
-    text-align: center;
-    padding: 80px 20px;
+.logo b,.btn {
+  background:#304ee2;
+  color:white;
+  border-radius:9px;
+  padding:5px 8px
 }
-
-header h1 {
-    color: #1a73e8;
-    font-size: 2.5em;
-    margin-bottom: 10px;
+.contact,.btn {
+  display:inline-block;
+  border-radius:40px;
+  padding:13px 23px
 }
-
-header p {
-    font-size: 1.2em;
-    font-style: italic;
+.contact {
+  border:1px solid;
+  margin-left:3vw
 }
-
-section {
-    max-width: 1000px;
-    margin: 20px auto;
-    padding: 0 20px;
-    text-align: center;
+.hero {
+  padding:4% 0;
+  gap:0
 }
-
-/* Section başlıqları */
-section h2 {
-    color: #1a73e8;
-    margin-top: 15px;
-    margin-bottom: 30px;
-    border-bottom: 2px solid #1a73e8;
-    display: inline-block;
-    padding-bottom: 5px;
-    font-size: 25px;
-    text-align: center;
+.hero svg {
+  width:45%
 }
-
-/* Kart konteyner */
-.card-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-    justify-content: center;
+small {
+  font:bold 12px Arial;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:#304ee2
 }
-
-/* Kart */
+.hero small:before {
+  content:"";
+  display:inline-block;
+  width:28px;
+  border-top:2px solid;
+  vertical-align:middle;
+  margin-right:12px
+}
+h1 {
+  font-size:clamp(36px,5.15vw,71px);
+  letter-spacing:-.057em;
+  line-height:1.06;
+  margin:25px 0
+}
+em {
+  font-style:normal
+}
+p,article li {
+  line-height:1.65;
+  color:#485269;
+  font-size:18px
+}
+.hero p {
+  max-width:465px;
+  margin-bottom:30px
+}
+.btn {
+  padding:17px 25px
+}
+.btn:hover,.logo:hover b {
+  background:#142044;
+  color:white
+}
+section,footer {
+  border-top:1px solid #cbd0d6;
+  padding:36px 0 54px
+}
+h2 {
+  font-size:36px;
+  letter-spacing:-1.5px;
+  margin:0 0 28px
+}
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:24px
+}
+.card,.box {
+  background:white;
+  border:1px solid #ddd;
+  border-radius:18px;
+  overflow:hidden
+}
 .card {
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-    padding: 20px;
-    flex: 1 1 calc(45% - 20px);
-    transition: transform 0.3s, box-shadow 0.3s;
-    max-width: 300px;
+  padding-right:18px;
+  color:#304ee2
 }
-
 .card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  border-color:currentColor
+}
+.card svg {
+  width:34%;
+  flex:none;
+  align-self:stretch;
+  background:#dfe6ff
+}
+.card:nth-child(2) svg {
+  background:#ffe6c3
+}
+h3 {
+  color:#142044;
+  font-size:clamp(19px,1.7vw,25px);
+  letter-spacing:-.6px;
+  margin:13px 0 20px
+}
+.card div {
+  padding:22px 0
+}
+.box {
+  padding:30px
+}
+.row,summary {
+  padding:20px 0;
+  border-top:1px solid #ddd;
+  cursor:pointer;
+  font-size:19px
+}
+article {
+  max-width:760px;
+  margin:60px auto;
+  line-height:1.7
+}
+article h1 {
+  font-size:clamp(32px,5vw,52px)
+}
+article h2 {
+  font-size:27px;
+  margin:34px 0 12px
+}
+article * {
+  overflow-wrap:anywhere
 }
 
+@media(max-width:900px) {
+  .grid {
+  grid-template-columns:1fr
+}
+nav {
+  gap:15px
+}
+.contact {
+  margin:0
+}
+.hero p {
+  font-size:16px
+}
+
+}
+
+@media(max-width:740px) {
+  header,footer {
+  flex-wrap:wrap;
+  gap:20px
+}
+nav {
+  order:3;
+  width:100%;
+  font-size:14px;
+  gap:6px
+}
+.hero {
+  display:block;
+  padding:44px 0 10px
+}
+.hero svg {
+  display:block;
+  width:90%;
+  margin:20px auto 0
+}
+h1 {
+  font-size:10.3vw
+}
+.logo {
+  font-size:23px
+}
+.card {
+  gap:15px;
+  padding-right:10px
+}
+.card svg {
+  width:29%
+}
+small {
+  font-size:10px
+}
 .card h3 {
-    color: #1a73e8;
-    margin-top: 0;
-    margin-bottom: 10px;
+  font-size:17px
 }
-
-.card p {
-    margin: 5px 0;
-}
-
-.card a {
-    color: #0077b5;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.card a:hover {
-    text-decoration: underline;
-}
-
-/* Footer */
 footer {
-    background-color: #1a73e8;
-    color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: 30px;
+  font-size:14px
+}
+h2 {
+  font-size:30px
 }
 
-/* Button */
-button {
-    background-color: #1a73e8;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    cursor: pointer;
-    font-weight: bold;
-    border-radius: 5px;
-}
-
-button:hover {
-    background-color: #155ab6;
 }

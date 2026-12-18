@@ -1,232 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="az">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HR Topics</title>
-    <link rel="stylesheet" href="../style.css">
-
-    <style>
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* NAVBAR */
-        nav {
-            background-color: #1a73e8;
-            padding: 15px 0;
-            text-align: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            margin: 0 25px;
-            font-weight: 600;
-            font-size: 16px;
-            position: relative;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: #e8f0fe;
-        }
-
-        nav a::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            bottom: -6px;
-            width: 0;
-            height: 2px;
-            background-color: white;
-            transition: 0.3s;
-        }
-
-        nav a:hover::after {
-            width: 100%;
-        }
-
-        /* Kart stili */
-        .card-container {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-            margin-top: 20px;
-        }
-
-        .card {
-            background-color: #fff;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
-            flex: 1 1 250px;
-            max-width: 300px;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-        }
-
-        .card h3 {
-            color: #1a73e8;
-            margin-bottom: 10px;
-            text-align: center;
-        }
-
-        .card p {
-            font-size: 0.95em;
-            line-height: 1.4em;
-            text-align: center;
-        }
-
-        .card a {
-            display: inline-block;
-            margin-top: 10px;
-            text-decoration: none;
-            color: #fff;
-            background-color: #1a73e8;
-            padding: 8px 15px;
-            border-radius: 5px;
-            font-weight: bold;
-        }
-
-        .card a:hover {
-            background-color: #155ab6;
-        }
-
-        section h2 {
-            color: #1a73e8;
-            margin-bottom: 25px;
-            border-bottom: 2px solid #1a73e8;
-            text-align: center;
-            padding-bottom: 5px;
-            font-size: 30px;
-        }
-
-        section {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-    </style>
-</head>
-
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>HR Topics | İnsan resursları</title>
+<link rel=stylesheet href="style.css">
 <body>
-
-<!-- NAVBAR -->
+<header>
+<a class=logo href="./"><b>HR</b> Topics</a>
 <nav>
-    <a href="#articles">Məqalələr</a>
-    <a href="#library">Resurslar</a>
-    <a href="#courses">Təlimlər</a>
-    <a href="#case-studies">Analizlər</a>
-    <a href="#contact">Əlaqə</a>
+<a href="#articles">Məqalələr</a>
+<a href="#library">Resurslar</a>
+<a href="#courses">Təlimlər</a>
+<a href="#case-studies">Analizlər</a>
 </nav>
-
-<!-- Header -->
-<header style="background-image: url(/images/cover2.jpg); background-repeat: no-repeat; background-size: cover; text-align:center; padding:80px 20px; color:#fff;">
-    <h1>HR TOPICS</h1>
-    <p>İnsanlara yatırım etmək, təşkilatın gələcəyinə yatırım etməkdir.</p>
-    <button onclick="location.href='#contact'">Bizimlə əlaqə</button>
+<a class=contact href="#contact">Əlaqə ↗</a>
 </header>
-
-<!-- Məqalələr Bölməsi -->
-<section id="articles">
-    <h2>Məqalələr</h2>
-    <div class="card-container">
-        <div class="card">
-            <h3>İnsan resurslarının təşkilati idarəetmədə iştirak səviyyəsi</h3>
-            <p>HR funksiyasının inkişaf mərhələləri və təşkilati idarəetmədə rolu.</p>
-            <a href="/blog/insan-resurslarinin-teskilati-idareetmede-istirak-seviyyesi.html" target="_blank">Ətraflı bax</a>
-        </div>
-        <div class="card">
-            <h3>Liderlik üslubları və effektiv olduqları situasiyalar</h3>
-            <p>Liderlik nəzəriyyələri və situasiyalara uyğun effektiv yanaşmalar.</p>
-            <a href="/blog/liderlik-uslublari-ve-onlarin-effektiv-oldugu-ve-olmadigi-situasiyalar.html" target="_blank">Ətraflı bax</a>
-        </div>
-    </div>
+<main>
+<div class=hero>
+<div><small>İnsan resursları platforması</small>
+<h1>İnsanlara yatırım,<br><em>gələcəyə yatırım.</em></h1>
+<p>HR mütəxəssisləri və rəhbərlər üçün Azərbaycan dilində məqalələr, təlimlər və praktik resurslar.</p>
+<a class=btn href="#articles">Məqalələri oxu　↓</a>
+</div>
+<svg viewBox="0 0 540 425" aria-hidden="true"><defs><path id="face" d="M0 380V132A111 111 0 0 1 222 132L252 185Q256 195 245 195H222V232Q222 259 195 259H163V298Q210 309 237 380Z"/></defs>
+<circle cx="335" cy="172" r="157" fill="#ffcc51"/><g stroke="#17244a" fill="none"><circle cx="290" cy="214" r="200" stroke-dasharray="3 6"/><path d="M26 381H520M31 340L375 8" /></g>
+<use href="#face" x="43" fill="#ff754e"/><use href="#face" x="143" fill="#314ee5" style="mix-blend-mode:multiply"/><use href="#face" transform="translate(508 112) scale(-.71 .705)" fill="#67c9b6" style="mix-blend-mode:multiply"/>
+<path fill="#fffcf3" d="M242 90Q245 151 303 153Q246 156 242 218Q238 156 182 153Q238 150 242 90"/>
+<circle cx="55" cy="55" r="19" fill="#314ee5"/><path stroke="#17244a" stroke-width="5" d="M475 40v60m-30-30h60m-51-21 42 42m0-42-42 42"/>
+</svg>
+</div>
+<section id=articles>
+<h2>Məqalələr</h2>
+<div class=grid>
+<a class=card href="./blog/insan-resurslarinin-teskilati-idareetmede-istirak-seviyyesi.html">
+<svg viewBox="0 0 220 220"><rect x="30" y="130" width="68" height="68" fill="#102147"/><rect x="58" y="102" width="68" height="68" fill="#304fee"/><rect x="86" y="74" width="68" height="68" fill="#ff714e"/><rect x="114" y="46" width="68" height="68" fill="#ffcf51"/>
+</svg>
+<div><small>HR strategiyası</small>
+<h3>İnsan resurslarının təşkilati idarəetmədə iştirak səviyyəsi</h3>Oxu ↗
+</div></a>
+<a class=card href="./blog/liderlik-uslublari-ve-onlarin-effektiv-oldugu-ve-olmadigi-situasiyalar.html">
+<svg viewBox="0 0 220 220"><circle cx="105" cy="108" r="83" fill="#ff774c"/><path d="M27 185L170 42M65 42H170V147" stroke="#152450" stroke-width="27" fill="none"/>
+</svg>
+<div><small>Liderlik</small>
+<h3>Liderlik üslubları və effektiv olduqları situasiyalar</h3>Oxu ↗
+</div></a>
+</div>
 </section>
-
-<!-- HR Resurs Kitabxanası -->
-<section id="library" style="background-color:#f9f9f9;">
-    <h2>HR Resurs Kitabxanası</h2>
-    <p style="text-align:center;">HR sahəsində oxuya biləcəyiniz kitablar, təlim materialları və faydalı resurslar:</p>
-    <div class="card-container">
-        <div class="card">
-            <h3>SHRM Competencies 2022</h3>
-            <p>Müəllif: SHRM<br>İnsan resursları üzrə əsas kompetensiyalar və liderlik bacarıqları.</p>
-            <a href="https://www.shrm.org/certification/educational-resources/pages/shrm-competencies.aspx" target="_blank">Ətraflı bax</a>
-        </div>
-        <div class="card">
-            <h3>SHRM People 2023</h3>
-            <p>Müəllif: SHRM<br>İşçi performansı, motivasiya və istedad idarəçiliyi üzrə əsas prinsiplər.</p>
-            <a href="https://www.shrm.org/resourcesandtools/hr-topics/people/pages/default.aspx" target="_blank">Ətraflı bax</a>
-        </div>
-        <div class="card">
-            <h3>Leadership: Theory and Practice</h3>
-            <p>Müəllif: Peter G. Northouse<br>Liderlik nəzəriyyələri və praktiki nümunələr.</p>
-            <a href="https://www.amazon.com/Leadership-Practice-Peter-G-Northouse/dp/1506362319" target="_blank">Ətraflı bax</a>
-        </div>
-        <div class="card">
-            <h3>HR Analytics Handbook</h3>
-            <p>Müəllif: Jane Doe<br>HR analitika və data əsaslı qərarvermə üçün praktiki bələdçi.</p>
-            <a href="https://www.example.com/hr-analytics" target="_blank">Ətraflı bax</a>
-        </div>
-    </div>
+<section id=library>
+<h2>Resurslar</h2>
+<a class=row href="https://www.shrm.org/certification/educational-resources/pages/shrm-competencies.aspx" target=_blank rel=noopener>SHRM • HR səriştələri<span>↗</span></a>
+<a class=row href="https://www.shrm.org/resourcesandtools/hr-topics/people/pages/default.aspx" target=_blank rel=noopener>SHRM • İnsanların idarə edilməsi<span>↗</span></a>
+<a class=row href="https://www.amazon.com/Leadership-Practice-Peter-G-Northouse/dp/1506362319" target=_blank rel=noopener>Peter G. Northouse • Leadership: Theory and Practice<span>↗</span></a>
 </section>
-
-<!-- Təlimlər / Kurslar -->
-<section id="courses">
-    <h2>Təlimlər / Kurslar</h2>
-    <div class="card-container">
-        <div class="card">
-            <h3>Performans İdarəçiliyi</h3>
-            <p>3 həftə, online<br>İşçi performansının qiymətləndirilməsi və inkişaf planlarının hazırlanması.</p>
-            <a href="#" target="_blank">Ətraflı bax</a>
-        </div>
-        <div class="card">
-            <h3>HR Analitika və Dashboard</h3>
-            <p>2 həftə, online<br>Power BI və data əsaslı HR qərarvermə.</p>
-            <a href="#" target="_blank">Ətraflı bax</a>
-        </div>
-    </div>
+<section id=courses>
+<h2>Təlimlər</h2>
+<div class=grid>
+<div class=box><small>Onlayn · 3 həftə</small>
+<h3>Performansın idarə edilməsi</h3>
+<p>İşçinin fəaliyyətini qiymətləndirin və fərdi inkişaf planı hazırlayın.</p>
+<a href="mailto:info@hrtopics.az?subject=Performansın idarə edilməsi">Təlim haqqında soruş ↗</a>
+</div>
+<div class=box><small>Onlayn · 2 həftə</small>
+<h3>HR analitikası və Power BI</h3>
+<p>Kadr göstəricilərini hesablayın və interaktiv hesabat qurun.</p>
+<a href="mailto:info@hrtopics.az?subject=HR analitikası və Power BI">Təlim haqqında soruş ↗</a>
+</div>
+</div>
 </section>
-
-<!-- Case Studies / Analizlər -->
-<section id="case-studies" style="background-color:#f9f9f9;">
-    <h2>Case Studies / Analizlər</h2>
-    <div class="card-container">
-        <div class="card">
-            <h3>İşçi dövriyyəsinin azaldılması üçün strategiyalar</h3>
-            <p>Təşkilatda çıxış analizi, motivasiya və retention strategiyası.</p>
-            <a href="#" target="_blank">Ətraflı bax</a>
-        </div>
-        <div class="card">
-            <h3>Performans və təlim inteqrasiyası</h3>
-            <p>HR dashboard və təlim məlumatlarının rəhbərliyə necə kömək etdiyi.</p>
-            <a href="#" target="_blank">Ətraflı bax</a>
-        </div>
-    </div>
+<section id=case-studies>
+<h2>Analizlər</h2>
+<details>
+<summary>İşçi dövriyyəsini necə azaltmaq olar?</summary>
+<p>Nümunə üçün, il ərzində orta hesabla 120 nəfərin çalışdığı müəssisədən 18 nəfər ayrılıb. İllik işçi dövriyyəsi 15%-dir. Ayrılanların 12-si ilk üç ayda işdən çıxıbsa, əvvəlcə yeni işçilərin uyğunlaşma prosesini araşdırın. Çıxış müsahibələrini təhlil edin və mentor dəstəyi tətbiq etdikdən sonra eyni müddəti tamamlamış qrupları müqayisə edin.</p>
+</details>
+<details>
+<summary>Təlimin iş nəticələrinə təsirini necə ölçmək olar?</summary>
+<p>Təlimdən əvvəl hər 100 hesabatdan 8-i, sonra isə 5-i düzəlişə qaytarılıbsa, səhv göstəricisi 3 faiz bəndi azalıb. Bu dəyişikliyi təlimlə əlaqələndirməzdən əvvəl iş yükünü, tapşırıqların çətinliyini və təlim keçməyən oxşar komandanın nəticələrini müqayisə edin.</p>
+</details>
 </section>
-
-<!-- Əlaqə -->
-<section id="contact" style="text-align:center;">
-    <h2>Bizimlə Əlaqə</h2>
-    <p>Email: <a href="mailto:t.mustafazadeh@gmail.com">info@hrtopics.az</a></p>
-    <p>LinkedIn: <a href="https://www.linkedin.com/in/turalmustafazada/" target="_blank">Profilim</a></p>
-</section>
-
-<!-- Footer -->
-<footer style="padding:20px; text-align:center; background-color:#0c4bd1; color:#fff;">
-    &copy; 2026 HR Topics. İnsanlara yatırım etmək, təşkilatın gələcəyinə yatırım etməkdir.
+</main>
+<footer id=contact>
+<a class=logo href="./"><b>HR</b> Topics</a>
+<a href="mailto:info@hrtopics.az">info@hrtopics.az ↗</a>
 </footer>
-
 </body>
 </html>

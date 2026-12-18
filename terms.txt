@@ -1,0 +1,315 @@
+#İşə qəbul
+Recruitment|İşə qəbul|Vakansiya üçün namizədlərin cəlb edilməsi
+Selection|Seçim|Uyğunluğun meyarlarla qiymətləndirilməsi
+Sourcing|Namizəd axtarışı|Potensial namizədlərin kanallar üzrə tapılması
+Vacancy|Vakansiya|Doldurulması planlaşdırılan boş vəzifə
+Applicant|Müraciət edən şəxs|İş üçün ərizə göndərən şəxs
+Candidate|Namizəd|Vəzifə üçün nəzərdən keçirilən şəxs
+Shortlist|İlkin seçimdən keçənlərin siyahısı|Növbəti mərhələyə seçilən şəxslər
+Screening|İlkin yoxlama|Əsas tələblərin ilkin yoxlanması
+Job posting|Vakansiya elanı|İş şərtlərinin və tələblərin dərci
+Hiring manager|İşə qəbul edən bölmənin rəhbəri|Komandasına əməkdaş seçən rəhbər
+Referral|Əməkdaşın namizəd tövsiyəsi|Tanış namizədin tövsiyə olunması
+Talent pool|Namizəd ehtiyatı|Gələcək vakansiyalar üçün namizədlər bazası
+Employer brand|İşəgötürən brendi|Təşkilatın iş yeri kimi yaratdığı təəssürat
+Job offer|İş təklifi|Seçilən şəxsə təqdim edilən iş şərtləri
+Cover letter|Müşayiət məktubu|Müraciət motivini açıqlayan məktub
+Résumé|Təcrübə və bacarıqların qısa xülasəsi|Təcrübə və bacarıqların qısa icmalı
+Headhunting|Mütəxəssisin hədəfli cəlbi|Konkret mütəxəssisə birbaşa müraciət
+Internal recruitment|Daxili işə qəbul|Vakansiyanın mövcud əməkdaşlarla doldurulması
+External recruitment|Xarici mənbələrdən işə qəbul|Təşkilat xaricindən əməkdaş seçimi
+Candidate experience|Namizədin seçim prosesində təcrübəsi|Namizədin müraciətdən qəraradək təəssüratları
+#Müsahibə
+Structured interview|Standart suallarla müsahibə|Hamıya eyni əsas suallar və qiymət meyarları
+Panel interview|Komissiya ilə müsahibə|Bir namizədlə bir neçə şəxsin görüşü
+Behavioral interview|Keçmiş davranışa əsaslanan müsahibə|Əvvəlki davranışlardan nümunə tələb edən görüş
+Situational interview|Situasiya əsaslı müsahibə|Fərziyyə əsasında qərarı yoxlayan görüş
+Case study|Konkret halın təhlili|Konkret problemin təhlili və həlli
+Work sample|Nümunə iş tapşırığı|Gələcək işə bənzər praktik tapşırıq
+Assessment center|Kompleks qiymətləndirmə mərkəzi|Bir neçə üsulla səriştələrin müşahidəsi
+Reference check|Tövsiyə məlumatının yoxlanılması|İş təcrübəsinin əvvəlki rəhbərlə dəqiqləşdirilməsi
+Rating scale|Qiymətləndirmə şkalası|Nəticənin ifadə edildiyi bal pillələri
+Scoring rubric|Balvermə meyarları cədvəli|Hər balın hansı davranışa uyğun gəldiyini göstərən cədvəl
+Probing question|Dəqiqləşdirici sual|Cavabın təfərrüatını açan əlavə sual
+Open question|Açıq sual|İzahlı cavaba imkan verən sual
+Closed question|Qapalı sual|Cavab variantlarını məhdudlaşdıran sual
+Halo effect|Bir müsbət xüsusiyyətin ümumi rəyə təsiri|Bir müsbət xüsusiyyətin ümumi qiyməti yüksəltməsi
+Confirmation bias|İlkin fikri təsdiqləyən dəlillərə üstünlük|İlkin fikri dəstəkləyən faktlara üstünlük
+Similarity bias|Özünə oxşar namizədə üstünlük|Özünə bənzəyən namizədə üstünlük
+Reliability|Ölçmənin sabitliyi|Təkrar ölçmələrdə nəticənin sabitliyi
+Validity|Ölçmənin məqsədə uyğunluğu|Ölçmənin nəzərdə tutulan məqsədə uyğunluğu
+Aptitude test|Qabiliyyət testi|Müəyyən işi öyrənmə potensialının ölçülməsi
+Interview guide|Müsahibə təlimatı|Suallar və qiymətləndirmə ardıcıllığı
+#İşin təşkili
+Job analysis|İşin təhlili|İşin məzmununun və tələblərinin araşdırılması
+Job description|Vəzifə təlimatı|Vəzifənin məqsəd və öhdəliklərinin təsviri
+Job specification|Vəzifə üzrə tələblər|Vəzifəni tutacaq şəxsdən gözlənən keyfiyyətlər
+Job design|İşin layihələndirilməsi|Tapşırıq və məsuliyyətlərin qurulması
+Job rotation|Vəzifələr üzrə rotasiya|Müxtəlif rollarda planlı çalışma
+Job enlargement|Tapşırıq çeşidinin artırılması|Eyni səviyyədə tapşırıq çeşidinin artırılması
+Job enrichment|İşin məsuliyyət baxımından zənginləşdirilməsi|İşdə qərar imkanlarının genişləndirilməsi
+Job family|Oxşar vəzifələr qrupu|Oxşar funksiyalı rolların qrupu
+Job grade|Vəzifə dərəcəsi|Vəzifənin dəyər pilləsi
+Job evaluation|Vəzifənin nisbi dəyərinin qiymətləndirilməsi|Vəzifələrin nisbi dəyərinin müqayisəsi
+Role clarity|Rolun aydınlığı|İşçinin öz məsuliyyət sərhədlərini anlaması
+Workload|İş yükü|Dövr ərzində görüləcək işin həcmi
+Task|Tapşırıq|Konkret nəticəsi olan iş parçası
+Duty|Vəzifə öhdəliyi|Vəzifədən irəli gələn davamlı öhdəlik
+Accountability|Hesabatlılıq|Nəticəyə görə cavab vermək öhdəliyi
+Authority|Səlahiyyət|Qərar vermək və resurs ayırmaq hüququ
+Delegation|Səlahiyyətlərin ötürülməsi|Tapşırığın uyğun səlahiyyətlə başqasına həvaləsi
+Span of control|Birbaşa tabelikdəki işçilərin sayı|Rəhbərə birbaşa tabe olanların sayı
+Reporting line|Tabelik əlaqəsi|Kimin kimə hesabat verdiyi
+Workflow|İş axını|İşin addımlar və icraçılar üzrə ardıcıllığı
+#Planlaşdırma
+Workforce planning|İşçi qüvvəsinin planlaşdırılması|Gələcək işçi və bacarıq ehtiyacının planı
+Headcount|İşçilərin faktiki sayı|Müəyyən tarixdə çalışan şəxslərin sayı
+Full-time equivalent|Tam ştat ekvivalenti|İş saatlarının tam ştat vahidinə çevrilməsi
+Demand forecast|Tələbat proqnozu|Gələcək iş yükünə lazım olan kadr sayı
+Supply forecast|Mövcud resursların proqnozu|Əlçatan işçi qüvvəsinin gələcək həcmi
+Skills gap|Bacarıq çatışmazlığı|Tələb olunan və mövcud bacarıq fərqi
+Staffing level|İşçi təminatı səviyyəsi|İş üçün ayrılan faktiki heyət
+Capacity planning|İş imkanlarının planlaşdırılması|İş yükünə uyğun resurs hesabı
+Scenario planning|Ssenarilər üzrə planlaşdırma|Alternativ gələcək şərtlər üçün planlar
+Succession planning|Varisliyin planlaşdırılması|Əsas rollara davamçıların hazırlanması
+Talent pipeline|Gələcək rollara hazırlanan namizədlər|Mərhələlərlə inkişaf edən namizəd ehtiyatı
+Critical role|Kritik əhəmiyyətli vəzifə|Boş qalması fəaliyyəti ciddi çətinləşdirən vəzifə
+Replacement chart|Əvəzetmə sxemi|Əvəzləyiciləri və hazırlıq səviyyələrini göstərən sxem
+Workforce budget|İşçi qüvvəsi büdcəsi|Heyətlə bağlı planlaşdırılmış xərclər
+Restructuring|Strukturun yenidən qurulması|Bölmə və funksiyaların yenidən qurulması
+Outsourcing|İşin kənar icraçıya verilməsi|Funksiyanın xarici icraçıya verilməsi
+Insourcing|İşin daxili resurslarla görülməsi|Funksiyanın daxili komanda ilə icrası
+Redeployment|Başqa işə yönləndirmə|Əməkdaşların başqa işlərə yönləndirilməsi
+Seasonal demand|Mövsümi tələbat|İlin müəyyən dövrlərində dəyişən ehtiyac
+Staff shortage|Kadr çatışmazlığı|Mövcud heyətin tələbə çatmaması
+#Uyğunlaşma
+Onboarding|Yeni işçinin uyğunlaşdırılması|Yeni əməkdaşın işə və komandaya alışması
+Preboarding|İlk iş gününədək hazırlıq|İlk iş günündən əvvəlki hazırlıq
+Orientation|İlkin tanışlıq|Qaydalar və iş mühiti ilə tanışlıq
+Buddy|Dəstəkçi həmkar|Yeni əməkdaşa gündəlik dəstək verən həmkar
+Induction training|Giriş təlimi|Başlanğıcda vacib biliklərin öyrədilməsi
+Employee handbook|İşçi üçün məlumat kitabçası|İş qaydalarını birləşdirən bələdçi
+Probation period|Sınaq müddəti|İşə uyğunluğun qiymətləndirildiyi ilkin müddət
+Check-in|Qısa vəziyyət görüşü|İrəliləyiş haqqında qısa görüş
+Job shadowing|Həmkarın işini müşahidə|Təcrübəli həmkarın işini müşahidə etmə
+Socialization|Kollektivə uyğunlaşma|Komandanın ünsiyyət normalarına alışma
+Access rights|Giriş hüquqları|Sistemdə icazə verilən əməliyyatlar
+Welcome kit|Tanışlıq materialları dəsti|İlk gün üçün materiallar toplusu
+Checklist|Yoxlama siyahısı|Tamamlanmalı işlərin yoxlama siyahısı
+Milestone|Aralıq mərhələ|Planda mühüm nəticənin əldə olunduğu nöqtə
+Time to productivity|Məhsuldarlıq hədəfinə çatma müddəti|Gözlənilən məhsuldarlığa çatana qədər müddət
+Learning curve|Öyrənmə dinamikası|Təcrübə artdıqca nəticənin dəyişmə tempi
+Role expectations|Vəzifədən gözləntilər|Vəzifədə gözlənilən davranış və nəticələr
+Peer support|Həmkar dəstəyi|Eyni səviyyəli əməkdaşların köməyi
+Knowledge transfer|Biliklərin ötürülməsi|Bilik və üsulların başqasına öyrədilməsi
+Handover|İşlərin təhvil verilməsi|İşlərin və sənədlərin təhvil verilməsi
+#Performans
+Performance management|Fəaliyyətin idarə edilməsi|Hədəf, izləmə və inkişaf prosesi
+Performance appraisal|Fəaliyyətin qiymətləndirilməsi|Müəyyən dövrün iş nəticələrinə qiymət
+KPI|Əsas fəaliyyət göstəricisi|Məqsədə irəliləyişi göstərən əsas ölçü
+OKR|Məqsədlər və əsas nəticələr|Məqsədi ölçülən əsas nəticələrlə birləşdirən üsul
+Target|Hədəf|Çatmaq istənilən konkret səviyyə
+Baseline|İlkin səviyyə|Müqayisə üçün başlanğıc göstərici
+Output|İşin birbaşa məhsulu|Görülən işin birbaşa məhsulu
+Outcome|Əldə edilmiş nəticə|İşin yaratdığı dəyişiklik
+Impact|Təsir|Daha geniş və uzunmüddətli təsir
+Feedback|Geribildirim|Davranış və nəticə barədə konkret rəy
+Self-assessment|Özünüqiymətləndirmə|Şəxsin öz nəticələrini təhlil etməsi
+Peer review|Həmkar qiymətləndirməsi|İşin həmkar tərəfindən qiymətləndirilməsi
+Calibration|Qiymətləndirmə meyarlarının uzlaşdırılması|Rəhbərlər arasında qiymət meyarlarının uyğunlaşdırılması
+Performance improvement plan|Fəaliyyətin yaxşılaşdırılması planı|Zəif nəticə üçün müddətli tədbirlər
+Balanced scorecard|Balanslaşdırılmış göstəricilər sistemi|Strategiyanın müxtəlif istiqamətlər üzrə ölçülməsi
+Goal setting|Məqsədlərin müəyyənləşdirilməsi|Gözlənilən nəticənin əvvəlcədən razılaşdırılması
+Recency bias|Son hadisələrə həddən artıq önəm vermə|Son hadisələrə həddindən artıq çəki verilməsi
+Central tendency bias|Orta bal verməyə meyil|Fərqlərə baxmayaraq orta bal vermək meyli
+360-degree feedback|Çoxmənbəli geribildirim|Rəhbər, həmkar və digər tərəflərdən rəy
+Weighting|Meyarın xüsusi çəkisinin təyini|Meyarın yekun qiymətə təsir payı
+#İnkişaf
+Learning and development|Öyrənmə və inkişaf|İş üçün bilik və bacarıqların artırılması
+Training needs analysis|Təlim ehtiyaclarının təhlili|Təlimlə bağlana biləcək boşluğun müəyyənləşdirilməsi
+Learning objective|Təlim məqsədi|Təlimdən sonra nümayiş etdiriləcək bacarıq
+Coaching|Suallarla inkişafa dəstək|Suallarla şəxsin öz həllini tapmasına dəstək
+Mentoring|Təcrübəyə əsaslanan istiqamətləndirmə|Təcrübəli şəxsin inkişaf üzrə yönləndirməsi
+Upskilling|Mövcud bacarıqların təkmilləşdirilməsi|Cari rolun bacarıqlarını dərinləşdirmə
+Reskilling|Yeni rol üçün bacarıq qazanma|Yeni rol üçün bacarıq qazanma
+Blended learning|Qarışıq təlim|Onlayn və üzbəüz öyrənmənin birləşməsi
+Microlearning|Kiçik hissələrlə öyrənmə|Bir mövzu üzrə qısa dərs
+E-learning|Elektron təlim|Rəqəmsal vasitələrlə öyrənmə
+Simulation|Reallığın modelləşdirilməsi|Real iş şəraitinin məşq üçün modelləşdirilməsi
+Workshop|Praktik seminar|Birgə praktik məşğələ
+Facilitator|Qrup işini yönləndirən şəxs|Qrup müzakirəsini istiqamətləndirən şəxs
+Individual development plan|Fərdi inkişaf planı|Şəxsi məqsəd və inkişaf addımlarının cədvəli
+Skills matrix|Bacarıq matrisi|Əməkdaşlar üzrə bacarıq səviyyələri cədvəli
+Competency framework|Səriştə çərçivəsi|Rollar üzrə davranış və bilik tələbləri
+Training evaluation|Təlimin qiymətləndirilməsi|Öyrənmə və iş nəticəsinin yoxlanması
+Learning transfer|Öyrənilənlərin işə tətbiqi|Öyrənilənin işdə tətbiqi
+Knowledge base|Bilik bazası|Təkrar istifadə üçün sistemləşdirilmiş məlumatlar
+Learning management system|Təlimin idarəetmə sistemi|Kursları və irəliləyişi idarə edən platforma
+#Əməkhaqqı
+Compensation|Əməyin qarşılığı olan ödənişlər|Əməyin qarşılığı kimi ödənən məbləğlər
+Base salary|Baza əməkhaqqı|Əlavələrdən əvvəl sabit maaş hissəsi
+Gross pay|Tutulmalardan əvvəlki əməkhaqqı|Tutulmalardan əvvəl hesablanmış məbləğ
+Net pay|Xalis əməkhaqqı|Tutulmalardan sonra qalan məbləğ
+Payroll|Əməkhaqqının hesablanması və ödənişi|Maaşların hesablanması və ödəniş uçotu
+Pay range|Maaş diapazonu|Vəzifə üzrə aşağı və yuxarı maaş hədləri
+Midpoint|Diapazonun orta nöqtəsi|Maaş aralığının orta nöqtəsi
+Compa-ratio|Maaşın orta nöqtəyə nisbəti|Faktiki maaşın diapazonun orta nöqtəsinə nisbəti
+Pay equity|Ödənişdə ədalət|Müqayisəli iş üçün əsaslandırılmış ödəniş
+Salary survey|Əməkhaqqı araşdırması|Bazar maaşlarının sistemli araşdırılması
+Variable pay|Dəyişən ödəniş|Nəticə və şərtlərdən asılı ödəniş
+Bonus|Mükafat|Müəyyən nəticəyə görə əlavə mükafat
+Commission|Satışdan faiz|Satış kimi əməliyyatdan hesablanan pay
+Allowance|Əlavə ödəniş|Xüsusi şərt və ya xərc üçün əlavə
+Incentive|Həvəsləndirici stimul|Arzu olunan davranışı təşviq edən mükafat
+Profit sharing|Mənfəətdən pay|Mənfəətin bir hissəsinin işçilərə bölüşdürülməsi
+Benefits|Əlavə təminatlar|Maaşdan əlavə təqdim edilən təminatlar
+Total rewards|Maddi və qeyri-maddi mükafatlar|Maddi və qeyri-maddi mükafatların cəmi
+Merit increase|Nəticəyə görə maaş artımı|Fərdi nəticəyə görə maaş artımı
+Pay compression|Maaş fərqlərinin daralması|Təcrübə fərqinə baxmayaraq maaşların yaxınlaşması
+#Analitika
+People analytics|İşçi məlumatlarının təhlili|Kadr qərarları üçün məlumatların təhlili
+Turnover rate|İşçi dövriyyəsi faizi|Ayrılanların orta işçi sayına nisbəti
+Retention rate|İşçilərin saxlanma faizi|Başlanğıc heyətin dövr sonunda qalan payı
+Absenteeism|İşə çıxmama|Planlı iş vaxtında işə çıxmama
+Vacancy rate|Vakant ştatların payı|Boş ştatların ümumi ştatlarda payı
+Cost per hire|Bir işə qəbulun xərci|Seçim xərclərinin qəbul sayına nisbəti
+Time to hire|Namizədin seçimdən keçmə müddəti|Namizədin prosesə girişindən təklifi qəbulunadək müddət
+Time to fill|Vakansiyanın doldurulma müddəti|Vakansiya açılışından təklifin qəbulunadək müddət
+Offer acceptance rate|Təkliflərin qəbul faizi|Qəbul edilən təkliflərin bütün təkliflərdə payı
+Selection ratio|İşə götürülənlərin müraciətlərə nisbəti|Seçilənlərin müraciət edənlərdə payı
+Return on investment|İnvestisiyanın gəlirliliyi|Xalis faydanın qoyulan xərcə nisbəti
+Productivity|Məhsuldarlıq|Resurs vahidinə düşən məhsul
+Dashboard|İnteraktiv göstəricilər paneli|Göstəricilərin bir ekranda vizual xülasəsi
+Benchmarking|Müqayisəli təhlil|Nəticələrin müqayisə nümunəsi ilə ölçülməsi
+Median|Sıralanmış məlumatın orta mövqeyi|Sıralanmış sıranın ortasındakı qiymət və ya iki orta qiymətin ortası
+Mean|Ədədi orta|Cəmin müşahidə sayına bölünməsi
+Correlation|Korrelyasiya|İki göstəricinin birgə dəyişmə əlaqəsi
+Cohort|Ortaq xüsusiyyət üzrə izlənən qrup|Eyni dövr və ya təcrübəni bölüşən qrup
+Sample size|Seçmənin həcmi|Təhlilə daxil edilmiş müşahidə sayı
+Response rate|Cavabvermə faizi|Cavab verənlərin dəvət alanlarda payı
+#Mədəniyyət
+Organizational culture|Təşkilati mədəniyyət|Təşkilatda paylaşılan davranış normaları
+Employee engagement|İşçi bağlılığı|İşə həvəslə və bağlılıqla yanaşma
+Job satisfaction|İş məmnuniyyəti|İş şəraitindən məmnunluq səviyyəsi
+Belonging|Aidiyyət hissi|Özünü komandanın üzvü hiss etmə
+Psychological safety|Psixoloji təhlükəsizlik|Mənfi reaksiyadan çəkinmədən fikir söyləmək imkanı
+Trust|Etimad|Qarşı tərəfin etibarlılığına inam
+Recognition|Töhfənin tanınması|Töhfənin görünməsi və qiymətləndirilməsi
+Employee voice|İşçinin fikir bildirmək imkanı|İşçilərin qərarlara fikir bildirmək imkanı
+Pulse survey|Qısa dövri sorğu|Tez-tez keçirilən qısa sorğu
+Focus group|Fokus qrupu|Mövzunu müzakirə edən kiçik seçilmiş qrup
+Stay interview|İşdə qalma səbəbləri üzrə görüş|İşçini təşkilatda saxlayan amillər barədə görüş
+Exit interview|Ayrılma müsahibəsi|Ayrılma səbəblərini öyrənmək üçün görüş
+eNPS|İşçilərin işəgötürəni tövsiyə indeksi|Tövsiyə edənlərlə tənqidçilərin faiz fərqi
+Employee experience|İşçinin təşkilatdakı təcrübəsi|Əməkdaşın bütün iş dövrü üzrə təəssüratları
+Well-being|Rifah|İşçinin fiziki, sosial və emosional rifahı
+Work-life balance|İş və şəxsi həyat tarazlığı|İş və şəxsi öhdəliklər arasında tarazlıq
+Burnout|Peşə tükənməsi|Uzunmüddətli iş gərginliyi ilə bağlı tükənmə
+Intrinsic motivation|Daxili motivasiya|İşin özündən yaranan istək
+Extrinsic motivation|Xarici motivasiya|Xarici mükafat və nəticədən yaranan istək
+Autonomy|Müstəqil qərarvermə imkanı|İş üsulunu sərbəst seçmə imkanı
+#Liderlik
+Leadership|Liderlik|İnsanları ortaq məqsədə yönəltmə
+Management|İdarəetmə|Resurs və fəaliyyətlərin əlaqələndirilməsi
+Vision|Gələcəyə baxış|Arzu olunan gələcək vəziyyət
+Mission|Təşkilatın əsas təyinatı|Təşkilatın mövcudluq məqsədi
+Values|Dəyərlər|Qərarları istiqamətləndirən prinsiplər
+Teamwork|Komanda işi|Ümumi nəticə üçün koordinasiyalı iş
+Collaboration|Əməkdaşlıq|Fərqli şəxslərin bilik və səylərini birləşdirməsi
+Empowerment|Müstəqil fəaliyyət üçün səlahiyyət vermə|İşçiyə qərar imkanı və resurs verilməsi
+Micromanagement|Xırda detallara həddən artıq nəzarət|Kiçik addımlara həddindən artıq nəzarət
+Active listening|Fəal dinləmə|Anladığını dəqiqləşdirərək dinləmə
+Emotional intelligence|Emosional intellekt|Emosiyaları tanımaq və idarə etmək bacarığı
+Empathy|Empatiya|Başqasının hiss və baxışını anlama
+Negotiation|Danışıqlar|Razılıq üçün şərtlərin müzakirəsi
+Conflict resolution|Münaqişənin həlli|Fikir ayrılığını həllə yönəltmə
+Consensus|Ortaq razılıq|Tərəflərin qəbul edə bildiyi ortaq qərar
+Decision-making|Qərarvermə|Variantlar arasında əsaslandırılmış seçim
+Stakeholder|Maraqlı tərəf|Qərara təsir edən və ya təsirlənən tərəf
+Change management|Dəyişikliklərin idarə edilməsi|Yeni üsula keçidin planlaşdırılması və dəstəklənməsi
+Resistance to change|Dəyişikliklərə müqavimət|Yeniliyi qəbul etməkdə tərəddüd və ya etiraz
+Situational leadership|Şəraitə uyğun liderlik|Rəhbərlik üsulunun şəraitə uyğunlaşdırılması
+#İş rejimi
+Full-time work|Tam iş vaxtı|Tam iş vaxtı norması üzrə çalışma
+Part-time work|Natamam iş vaxtı|Tam normadan az saatla çalışma
+Remote work|Məsafədən iş|İş yerindən kənardan çalışma
+Hybrid work|Hibrid iş|Ofis və məsafədən işin birləşməsi
+Flexible hours|Çevik iş saatları|Başlama və bitmə vaxtında seçim
+Shift|Növbə|Növbəli işdə ayrılmış vaxt hissəsi
+Shift schedule|Növbə cədvəli|Növbələrin əməkdaşlar üzrə bölgüsü
+Overtime|İş vaxtından artıq iş|Normal iş vaxtından artıq iş
+Timesheet|İş vaxtı uçotu cədvəli|İşlənmiş saatların uçot cədvəli
+Attendance|Davamiyyət|İşdə iştirakın qeydi
+Break|Fasilə|İş vaxtı ərzində istirahət aralığı
+Annual leave|İllik məzuniyyət|İş ili üzrə istirahət müddəti
+Unpaid leave|Ödənişsiz məzuniyyət|Maaş saxlanılmadan verilən məzuniyyət
+Sick leave|Xəstəliklə bağlı işə çıxmama dövrü|Xəstəlik səbəbi ilə işdən müvəqqəti azadolma
+Parental leave|Uşağa qulluq məzuniyyəti|Uşağa qulluq üçün işdən ayrılan müddət
+Business trip|Ezamiyyət|İş tapşırığı ilə başqa yerə səfər
+Job sharing|Bir vəzifənin işçilər arasında bölüşdürülməsi|Bir vəzifənin bir neçə əməkdaş arasında bölgüsü
+Compressed workweek|Sıxlaşdırılmış iş həftəsi|Həftəlik saatların daha az günə bölünməsi
+Core hours|Hamı üçün ortaq iş saatları|Hamının əlçatan olmasının gözləndiyi vaxt
+Time tracking|İş vaxtının izlənməsi|İşə sərf olunan vaxtın ölçülməsi
+#Karyera
+Career path|Karyera yolu|Mümkün vəzifə və inkişaf istiqamətləri
+Career ladder|Karyera pillələri|Ardıcıl yüksəliş pillələri
+Promotion|Daha yüksək vəzifəyə keçid|Daha yüksək vəzifəyə keçid
+Lateral move|Eyni səviyyədə başqa rola keçid|Eyni səviyyəli başqa rola keçid
+Internal mobility|Təşkilatdaxili karyera hərəkəti|Təşkilat daxilində rol dəyişmək imkanı
+Career counseling|Karyera məsləhəti|Peşə seçimi və inkişaf üzrə məsləhət
+Internship|Təcrübə proqramı|İş yerində qısamüddətli təcrübə
+Apprenticeship|İş yerində peşə öyrənmə|Usta yanında praktik peşə öyrənmə
+Graduate program|Məzun proqramı|Yeni məzunlar üçün inkişaf proqramı
+Talent management|İstedadların idarə edilməsi|İstedadın cəlbi, inkişafı və saxlanması
+High potential|Yüksək inkişaf potensialı|Daha mürəkkəb rolda inkişaf potensialı
+Readiness|Vəzifəyə hazırlıq səviyyəsi|Yeni məsuliyyətə keçid hazırlığı
+Professional qualification|Peşə ixtisası|Peşə üçün təsdiqlənmiş hazırlıq səviyyəsi
+Certification|Sertifikatlaşdırma|Meyarlara uyğunluğun sənədləşdirilməsi
+Continuous learning|Davamlı öyrənmə|Biliklərin müntəzəm yenilənməsi
+Networking|Peşəkar əlaqələrin qurulması|Peşəkar əlaqələrin yaradılması
+Transferable skills|Müxtəlif rollarda tətbiq edilən bacarıqlar|Müxtəlif rollarda tətbiq edilən bacarıqlar
+Hard skills|Texniki bacarıqlar|Konkret texniki və peşə bacarıqları
+Soft skills|Davranış və ünsiyyət bacarıqları|Ünsiyyət və davranış bacarıqları
+Career plateau|Karyera yüksəlişində durğunluq|Karyerada irəliləyişin zəiflədiyi mərhələ
+#Etika
+Code of conduct|Davranış kodeksi|Gözlənilən davranışları müəyyən edən sənəd
+Integrity|Dürüstlük|Söz və davranışın prinsiplərə uyğunluğu
+Transparency|Şəffaflıq|Qərar və meyarların aydın açıqlanması
+Impartiality|Qərəzsizlik|Tərəf saxlamadan qiymətləndirmə
+Conflict of interest|Maraqların toqquşması|Şəxsi marağın iş qərarına təsir riski
+Confidentiality|Məxfilik|Məlumatın yalnız icazəli şəxslərlə bölüşülməsi
+Privacy|Şəxsi həyatın toxunulmazlığı|Şəxsi həyat və məlumat sərhədləri
+Informed consent|Məlumatlandırılmış razılıq|Şərtləri başa düşərək könüllü razılıq
+Diversity|Müxtəliflik|Heyətdə müxtəlif təcrübə və xüsusiyyətlər
+Inclusion|İnklüzivlik|Hər kəsin iştirakına şərait yaradılması
+Equal opportunity|Bərabər imkan|İmkanlara bərabər çıxış
+Discrimination|Ayrı-seçkilik|Şəxsi əlamətə görə əsassız fərqli münasibət
+Harassment|Qısnama|Ləyaqəti alçaldan arzuolunmaz davranış
+Retaliation|Şikayətə görə qisas xarakterli davranış|Şikayətə görə mənfi cavab tədbiri
+Whistleblowing|Pozuntu barədə məlumatvermə|Pozuntu şübhəsinin aidiyyəti kanala bildirilməsi
+Grievance|İşlə bağlı rəsmi şikayət|İş şəraiti ilə bağlı rəsmi narazılıq
+Mediation|Vasitəçilik|Neytral şəxsin dəstəyi ilə razılıq axtarışı
+Fairness|Ədalətlilik|Qərarda obyektiv və ardıcıl meyarlar
+Respect|Hörmət|Başqasının ləyaqətinə dəyər vermək
+Ethical dilemma|Etik seçim çətinliyi|İki etik prinsip arasında çətin seçim
+#HR sistemləri
+HRIS|İnsan resursları informasiya sistemi|Kadr məlumatlarını idarə edən sistem
+ATS|Namizədlərin izlənməsi sistemi|Namizədlərin seçim mərhələlərini izləyən proqram
+Employee self-service|İşçinin özünəxidmət sistemi|İşçinin öz sorğularını sistemdə idarə etməsi
+Automation|Avtomatlaşdırma|Təkrarlanan addımların proqramla icrası
+Digitalization|Rəqəmsallaşma|Prosesin rəqəmsal vasitələrlə yenidən qurulması
+Data quality|Məlumat keyfiyyəti|Məlumatın istifadəyə yararlılığı
+Data accuracy|Məlumatın dəqiqliyi|Qeydin gerçək vəziyyətə uyğunluğu
+Data completeness|Məlumatın tamlığı|Tələb olunan sahələrin doldurulma səviyyəsi
+Data consistency|Məlumatın ardıcıllığı|Fərqli qeydlərin bir-birinə uyğunluğu
+Data minimization|Toplanan məlumatların minimuma endirilməsi|Yalnız məqsədə zəruri məlumatın toplanması
+Data retention|Məlumatların saxlanması|Qeydlərin müəyyən müddət saxlanması
+Audit trail|Əməliyyat tarixçəsi|Dəyişikliklərin kim və nə vaxt etdiyini göstərən tarixçə
+Access control|Girişə nəzarət|Kimə hansı əməliyyata icazə verilməsinin idarəsi
+Anonymization|Şəxsin müəyyən edilə bilməyəcəyi formaya salma|Şəxsə bağlılığın bərpa edilə bilməyəcək şəkildə aradan qaldırılması
+Pseudonymization|Şəxsi identifikatorların kodla əvəzlənməsi|Şəxsi müəyyən edən məlumatın kodla əvəzlənməsi
+Data visualization|Məlumatların vizuallaşdırılması|Rəqəmlərin qrafiklə təqdimatı
+Predictive analytics|Proqnozlaşdırıcı analitika|Gələcək nəticələrin ehtimal əsasında hesablanması
+Descriptive analytics|Təsviri analitika|Baş vermiş hadisələrin göstəricilərlə xülasəsi
+Data validation|Məlumatların düzgünlüyünün yoxlanılması|Daxil edilənin qaydalara uyğunluğunun yoxlanması
+Electronic record|Elektron qeyd|Rəqəmsal formada saxlanan uçot vahidi

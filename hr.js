@@ -48,7 +48,7 @@ el('clear').onclick=()=>{el('a').value=el('b').value='';calculate();el('a').focu
 el('fields').oninput=calculate;setup();
 
 }
-if(el("quiz")){
+if(el('quiz')||el('exam')){
 const topics=["HR analitikası", "Liderlik və idarəetmə", "İşə qəbul və seçim", "İşə uyğunlaşma", "Performansın idarə edilməsi", "Təlim və inkişaf", "Əməkhaqqı və mükafatlandırma", "İşçi qüvvəsinin planlaşdırılması", "İşçi bağlılığı və motivasiya", "HR etikası və məlumatların idarə edilməsi"];
 const tests=[
 [
@@ -271,12 +271,14 @@ const tests=[
 ["Eyni ixtisas səviyyəsinə malik qruplar üzrə nəticə fərqləri araşdırılır. Hansı anlayışa uyğundur?", ["Şəffaflıq", "İnsan nəzarəti", "Ədalətlilik yoxlaması", "Düzəliş imkanı"], 2, "Mümkün sistematik qeyri-bərabərlik yoxlanır."],
 ["Əməkdaş profildəki səhv təcrübə məlumatını yeniləmək üçün müraciət edə bilir. Hansı anlayışa uyğundur?", ["Şəffaflıq", "İnsan nəzarəti", "Ədalətlilik yoxlaması", "Düzəliş imkanı"], 3, "Səhvin aradan qaldırılması üçün mexanizm var."]
 ]];
+window.hrBank={tests,topics,shuffled};
+if(el('quiz')){
 const select=el('topic');
 select.replaceChildren(...topics.map((name,i)=>new Option(name+' · '+tests[i].length+' sual',String(i))));
 const summary=document.createElement('p');
 summary.textContent=topics.length+' mövzu · Cəmi '+tests.flat().length+' sual';
 select.closest('label').before(summary);
-function shuffled(list){
+function shuffleOptions(list){
  const result=[...list];
  for(let i=result.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1));
@@ -294,7 +296,7 @@ function offerCertificate(topic,points,total){
  form.style.cssText='background:#edf1ff;padding:20px;border-radius:16px;margin:16px 0';
  form.innerHTML=`<h3>Təbriklər! Testi uğurla tamamladınız.</h3>
  <label>Ad və soyad<input required maxlength="72" autocomplete="off" placeholder="Məsələn, Aysel Əliyeva"></label>
- <button class="primary">Sertifikatı PDF kimi yüklə ↓</button>
+ <label>Dil<select><option>Azərbaycan dili</option><option>English</option></select></label> <button class="primary">Sertifikatı PDF kimi yüklə ↓</button>
  <p style="font-size:14px">Adınız yalnız bu cihazda işlənir. Bu sənəd HR Topics özünüqiymətləndirmə testinin nəticəsini göstərir. Şəxsiyyət və nəticə müstəqil təsdiqlənmir.</p>`;
  const input=form.querySelector('input');
  input.oninput=()=>input.setCustomValidity('');
@@ -304,6 +306,10 @@ function offerCertificate(topic,points,total){
   if(!/^[\p{L}][\p{L}\p{M} ’'.-]*$/u.test(name)||name.split(' ').filter(x=>/\p{L}/u.test(x)).length<2){
    input.setCustomValidity('Adınızı və soyadınızı yazın.');input.reportValidity();return;
   }
+  const en=form.querySelector('select').selectedIndex===1;
+  const id='HR-'+crypto.randomUUID().slice(0,18).toUpperCase();
+  const url='https://hrtopics.github.io/yoxla.html#'+id;
+  const title=en?['HR Analytics','Leadership and Management','Recruitment and Selection','Onboarding','Performance Management','Learning and Development','Compensation and Rewards','Workforce Planning','Employee Engagement and Motivation','HR Ethics and Data Management'][topics.indexOf(topic)]||topic:topic;
   const canvas=document.createElement('canvas');
   canvas.width=2382;canvas.height=1684;
   const c=canvas.getContext('2d');
@@ -321,18 +327,27 @@ function offerCertificate(topic,points,total){
   box(36,36,144,18,blue);box(180,36,74,18,gold);
   box(937,788,74,18,gold);box(1011,788,144,18,blue);
   box(508,75,65,50,blue);text('HR',540,111,30,'white');text('Topics',634,111,31);
-  text('UĞUR SERTİFİKATI',595,225,65);
-  text('ONLAYN  •  ÖZÜNÜQİYMƏTLƏNDİRMƏ',595,275,17,blue);
+  text(en?'CERTIFICATE OF ACHIEVEMENT':'UĞUR SERTİFİKATI',595,225,65);
+  text(en?'ONLINE  •  SELF-ASSESSMENT':'ONLAYN  •  ÖZÜNÜQİYMƏTLƏNDİRMƏ',595,275,17,blue);
   text(name,595,382,62,navy,982,'bold Georgia');
   box(290,409,610,2,'#c8a34f');
-  text('“'+topic+'”',595,484,36,blue);
-  text('mövzusu üzrə HR Topics testini uğurla tamamlayıb.',595,536,27,navy,990,'normal Arial');
+  text('“'+title+'”',595,484,36,blue);
+  text(en?'Successfully completed the HR Topics self-assessment shown above.':'mövzusu üzrə HR Topics testini uğurla tamamlayıb.',595,536,27,navy,990,'normal Arial');
   disc(595,658,78,gold);disc(595,658,71,navy);
   text(Math.round(points/total*100)+'%',595,660,36,'white');
   text(points+' / '+total,595,692,19,gold);
-  text('TAMAMLANMA TARİXİ',275,642,16,blue);text(date,275,685,25);
-  text('PLATFORMA',915,642,16,blue);text('hrtopics.github.io',915,685,24);
-  text('Sənəd onlayn test nəticəsinə əsaslanır. İştirakçının şəxsiyyəti yoxlanılmayıb.',595,776,15,navy,950,'normal Arial');
+  text(en?'COMPLETION DATE':'TAMAMLANMA TARİXİ',275,642,16,blue);text(date,275,685,25);
+  const qr=qrcode(0,'M');qr.addData(url);qr.make();
+  const side=qr.getModuleCount();box(842,565,side*3+24,side*3+24,'white');
+  for(let i=0;i<side;i++)for(let j=0;j<side;j++)if(qr.isDark(i,j))box(854+j*3,577+i*3,3,3,'#000000');
+  text(id,854+side*1.5,721,16,navy);
+  text('hrtopics.github.io',275,721,16,blue);
+  try{const records=JSON.parse(localStorage.getItem('hrRecords')||'[]');records.unshift({id,date,topic,score:points+'/'+total});localStorage.setItem('hrRecords',JSON.stringify(records.slice(0,100)))}catch{}
+  let share=form.querySelector('a.share');
+  if(!share){share=document.createElement('a');share.className='share';share.target='_blank';share.rel='noopener';form.append(share)}
+  share.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent('https://hrtopics.github.io/sertifikat.html');
+  share.textContent='LinkedIn-də test keçidini paylaş ↗';
+  text(en?'Self-assessment only. Participant identity has not been verified.':'Sənəd onlayn test nəticəsinə əsaslanır. İştirakçının şəxsiyyəti yoxlanılmayıb.',595,776,15,navy,950,'normal Arial');
   const link=document.createElement('a');
   link.href=URL.createObjectURL(pdfFromCanvas(canvas));
   link.download='HR-Topics-'+topic.replaceAll(' ','-')+'.pdf';
@@ -401,6 +416,9 @@ function begin(items){
  render();
 }
 function start(){begin(tests[select.selectedIndex])}
-el('topic').onchange=start;start();
+select.selectedIndex=Math.min(topics.length-1,Math.max(0,parseInt(new URLSearchParams(location.search).get('topic'))||0));
+select.onchange=start;start();
+}
+function shuffled(list){const pool=list.slice();for(let j=pool.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[pool[k],pool[j]]=[pool[j],pool[k]]}return pool}
 
 }

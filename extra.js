@@ -10,16 +10,79 @@ hist[location.pathname]=(hist[location.pathname]||0)+1;save('hrVisits',hist);
 document.documentElement.classList.toggle('night',cache('night',false));
 if(!$('toolsNav'))return;
 $('theme').onclick=()=>save('night',document.documentElement.classList.toggle('night'));
-$('burger').onclick=()=> $('burger').setAttribute('aria-expanded',$('toolsNav').classList.toggle('opened'));
+const nav=$('toolsNav'),mast=$('mast'),groups=[...nav.querySelectorAll('details')],compact=matchMedia('(max-width:1160px)');
+const paths={
+ look:'M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0',
+ burger:'M3 5h18M3 12h18M3 19h18',
+ theme:'M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z',
+ insta:'M8 2h8q6 0 6 6v8q0 6-6 6H8q-6 0-6-6V8q0-6 6-6ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17.5 6.5h.1',
+ award:'M6 3h12v6a6 6 0 0 1-12 0ZM6 5H2q0 7 5 7M18 5h4q0 7-5 7M12 15v6M8 21h8',
+ telimler:'M1 8l11-5 11 5-11 5ZM5 10v7q7 5 14 0v-7M22 9v7',
+ testler:'M4 3h16v18H4ZM8 11l3 3 5-6',
+ sinaq:'M21 13a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 13l4-5M10 1h4',
+ musahibe:'M3 4h18v13H9l-6 4ZM7 9h10M7 13h5',
+ yoxla:'M3 12a9 9 0 1 0 3-7L3 8M3 3v5h5M12 7v6l4 2',
+ kalkulyatorlar:'M4 2h16v20H4ZM8 6h8M8 11h1m6 0h1M8 16h1m6 0h1',
+ panel:'M3 3h7v10H3ZM14 3h7v5h-7ZM3 17h7v4H3ZM14 12h7v9h-7Z',
+ senedler:'M5 2h10l5 5v15H5ZM14 3v5h5M9 12h7M9 16h5',
+ analizler:'M3 3v18h18M6 15l5-6 4 3 6-7M16 5h5v5',
+ kitabxana:'M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15',
+ meqaleler:'M3 4h18v16H3ZM7 8h4v4H7ZM15 8h2M15 12h2M7 16h10',
+ infoqrafikalar:'M10 3a9 9 0 1 0 11 11H10ZM14 2v8h8a9 9 0 0 0-8-8Z',
+ luget:'M4 4h16v16H4ZM7 15l3-7 3 7M8 13h4M16 9v6',
+ qanun:'M12 2v19M7 21h10M3 6h18M6 6l-4 9h8ZM18 6l-4 9h8Z'
+};
+function icon(n,key){
+ n.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+paths[key]+'"/></svg>');
+}
+for(const k of ['look','theme','burger','insta'])icon($(k),k);
+function decorate(){
+ icon($('award'),'award');
+ for(const a of nav.querySelectorAll('details a'))icon(a,a.pathname.slice(1,-5));
+}
+for(const a of mast.querySelectorAll('a[data-ui]'))if(a.pathname===location.pathname)a.setAttribute('aria-current','page');
+function closeGroups(except){for(const d of groups)if(d!==except)d.open=false}
+function search(open){
+ $('finder').hidden=!open;$('look').setAttribute('aria-expanded',open);
+ if(open){menu(false);$('searchAll').focus()}
+}
+function menu(open){
+ mast.classList.toggle('expanded',open);$('burger').setAttribute('aria-expanded',open);closeGroups();
+ if(open)search(false)
+}
+$('burger').onclick=()=>menu(!mast.classList.contains('expanded'));
+$('look').onclick=()=>search($('finder').hidden);
+for(const d of groups){
+ let timer;
+ d.onpointerenter=e=>{clearTimeout(timer);if(!compact.matches&&e.pointerType==='mouse'){closeGroups(d);search(false);d.open=true}};
+ d.onpointerleave=e=>{if(!compact.matches&&e.pointerType==='mouse')timer=setTimeout(()=>{if(!d.querySelector(':focus-visible'))d.open=false},160)};
+ d.querySelector('summary').onclick=e=>{
+  e.preventDefault();closeGroups(d);search(false);
+  d.open=(!compact.matches&&e.detail&&matchMedia('(hover:hover)').matches)?true:!d.open;
+ };
+}
+function dismiss(){menu(false);search(false)}
+compact.onchange=dismiss;
+document.addEventListener('click',e=>{if(!mast.contains(e.target))dismiss()});
+document.addEventListener('focusin',e=>{if(!mast.contains(e.target))dismiss();else if(!compact.matches)closeGroups(e.target.closest('details'))});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ const d=groups.find(n=>n.open);
+ if(!$('finder').hidden){search(false);$('look').focus()}
+ else if(d){d.open=false;d.querySelector('summary').focus()}
+ else if(mast.classList.contains('expanded')){menu(false);$('burger').focus()}
+});
+
 const lang=cache('ui','az');
 $('language').value=lang;
 function translate(){
  const k=['az','en','ru'].indexOf($('language').value);
  document.querySelectorAll('[data-ui]').forEach(n=>n.textContent=n.dataset.ui.split('|')[k]);
+ decorate();
  $('searchAll').placeholder=['Saytda axtar','Search site','Поиск'][$('language').selectedIndex];
 }
 translate();$('language').onchange=()=>{save('ui',$('language').value);translate()};
-const pages=[...document.querySelectorAll('#toolsNav a')].map(a=>[a.dataset.ui,a.pathname]);
+const pages=[...document.querySelectorAll('#toolsNav a,#award')].map(a=>[a.dataset.ui,a.pathname]);
 function rows(dest,arr){dest.replaceChildren();for(const [name,path] of arr){let a=node('a',(name.split('|')[$('language').selectedIndex]||name.split('|')[0])+' ↗',dest);a.href=path;a.className='row';a.target='_blank';a.rel='noopener'}}
 let links=pages.slice(),articles=[];
 async function load(){
@@ -170,6 +233,3 @@ if($('checkID')){
  $('wipe').onclick=()=>{if(confirm('Bu brauzerdə sertifikat qeydləri silinsin?')){save('hrRecords',[]);location.reload()}}
 }
 })();
-document.querySelectorAll('#toolsNav details').forEach(menu=>menu.ontoggle=()=>{if(menu.open)for(const n of document.querySelectorAll('#toolsNav details'))if(n!==menu)n.open=false});
-document.addEventListener('click',e=>{if(!e.target.closest('#toolsNav'))for(const n of document.querySelectorAll('#toolsNav details'))n.open=false;if(!e.target.closest('.find'))document.querySelector('#found')?.replaceChildren()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(const n of document.querySelectorAll('#toolsNav details'))n.open=false;document.querySelector('#found')?.replaceChildren()}});

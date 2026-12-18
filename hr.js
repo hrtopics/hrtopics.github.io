@@ -48,7 +48,7 @@ el('clear').onclick=()=>{el('a').value=el('b').value='';calculate();el('a').focu
 el('fields').oninput=calculate;setup();
 
 }
-if(el('quiz')||el('exam')){
+if(el('quiz')||el('exam')||el('trainingPage')){
 const topics=["HR analitikası", "Liderlik və idarəetmə", "İşə qəbul və seçim", "İşə uyğunlaşma", "Performansın idarə edilməsi", "Təlim və inkişaf", "Əməkhaqqı və mükafatlandırma", "İşçi qüvvəsinin planlaşdırılması", "İşçi bağlılığı və motivasiya", "HR etikası və məlumatların idarə edilməsi"];
 const tests=[
 [
@@ -271,33 +271,14 @@ const tests=[
 ["Eyni ixtisas səviyyəsinə malik qruplar üzrə nəticə fərqləri araşdırılır. Hansı anlayışa uyğundur?", ["Şəffaflıq", "İnsan nəzarəti", "Ədalətlilik yoxlaması", "Düzəliş imkanı"], 2, "Mümkün sistematik qeyri-bərabərlik yoxlanır."],
 ["Əməkdaş profildəki səhv təcrübə məlumatını yeniləmək üçün müraciət edə bilir. Hansı anlayışa uyğundur?", ["Şəffaflıq", "İnsan nəzarəti", "Ədalətlilik yoxlaması", "Düzəliş imkanı"], 3, "Səhvin aradan qaldırılması üçün mexanizm var."]
 ]];
-window.hrBank={tests,topics,shuffled};
-if(el('quiz')){
-const select=el('topic');
-select.replaceChildren(...topics.map((name,i)=>new Option(name+' · '+tests[i].length+' sual',String(i))));
-const summary=document.createElement('p');
-summary.textContent=topics.length+' mövzu · Cəmi '+tests.flat().length+' sual';
-select.closest('label').before(summary);
-function shuffleOptions(list){
- const result=[...list];
- for(let i=result.length-1;i>0;i--){
-  const j=Math.floor(Math.random()*(i+1));
-  [result[i],result[j]]=[result[j],result[i]];
- }
- return result;
-}
-let index,score,list,missed,fullTest;
-const threshold=0.8;
-const rule=document.createElement('p');
-select.closest('label').after(rule);
-function offerCertificate(topic,points,total){
+function offerCertificate(topic,points,total,parent=el("question"),courseEN=""){
  const date=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date()).replaceAll('/','.');
- const form=add('form','');
+ const form=document.createElement('form');parent.append(form);
  form.style.cssText='background:#edf1ff;padding:20px;border-radius:16px;margin:16px 0';
- form.innerHTML=`<h3>Təbriklər! Testi uğurla tamamladınız.</h3>
+ form.innerHTML=`<h3>Təbriklər! ${courseEN?'Dörd modulu uğurla tamamladınız.':'Testi uğurla tamamladınız.'}</h3>
  <label>Ad və soyad<input required maxlength="72" autocomplete="off" placeholder="Məsələn, Aysel Əliyeva"></label>
  <label>Dil<select><option>Azərbaycan dili</option><option>English</option></select></label> <button class="primary">Sertifikatı PDF kimi yüklə ↓</button>
- <p style="font-size:14px">Adınız yalnız bu cihazda işlənir. Bu sənəd HR Topics özünüqiymətləndirmə testinin nəticəsini göstərir. Şəxsiyyət və nəticə müstəqil təsdiqlənmir.</p>`;
+ <p style="font-size:14px">Adınız yalnız bu cihazda işlənir. Bu sənəd ${courseEN?'təlim üzrə dörd modul testinin':'HR Topics özünüqiymətləndirmə testinin'} nəticəsini göstərir. Şəxsiyyət və nəticə müstəqil təsdiqlənmir.</p>`;
  const input=form.querySelector('input');
  input.oninput=()=>input.setCustomValidity('');
  form.onsubmit=e=>{
@@ -309,7 +290,7 @@ function offerCertificate(topic,points,total){
   const en=form.querySelector('select').selectedIndex===1;
   const id='HR-'+crypto.randomUUID().slice(0,18).toUpperCase();
   const url='https://hrtopics.github.io/yoxla.html#'+id;
-  const title=en?['HR Analytics','Leadership and Management','Recruitment and Selection','Onboarding','Performance Management','Learning and Development','Compensation and Rewards','Workforce Planning','Employee Engagement and Motivation','HR Ethics and Data Management'][topics.indexOf(topic)]||topic:topic;
+  const title=en?courseEN||['HR Analytics','Leadership and Management','Recruitment and Selection','Onboarding','Performance Management','Learning and Development','Compensation and Rewards','Workforce Planning','Employee Engagement and Motivation','HR Ethics and Data Management'][topics.indexOf(topic)]||topic:topic;
   const canvas=document.createElement('canvas');
   canvas.width=2382;canvas.height=1684;
   const c=canvas.getContext('2d');
@@ -327,12 +308,12 @@ function offerCertificate(topic,points,total){
   box(36,36,144,18,blue);box(180,36,74,18,gold);
   box(937,788,74,18,gold);box(1011,788,144,18,blue);
   box(508,75,65,50,blue);text('HR',540,111,30,'white');text('Topics',634,111,31);
-  text(en?'CERTIFICATE OF ACHIEVEMENT':'UĞUR SERTİFİKATI',595,225,65);
-  text(en?'ONLINE  •  SELF-ASSESSMENT':'ONLAYN  •  ÖZÜNÜQİYMƏTLƏNDİRMƏ',595,275,17,blue);
+  text(courseEN?(en?'CERTIFICATE OF COMPLETION':'TƏLİM SERTİFİKATI'):(en?'CERTIFICATE OF ACHIEVEMENT':'UĞUR SERTİFİKATI'),595,225,62);
+  text(courseEN?(en?'4 MODULES  •  20 QUESTIONS':'4 MODUL  •  20 SUAL'):(en?'ONLINE  •  SELF-ASSESSMENT':'ONLAYN  •  ÖZÜNÜQİYMƏTLƏNDİRMƏ'),595,275,17,blue);
   text(name,595,382,62,navy,982,'bold Georgia');
   box(290,409,610,2,'#c8a34f');
   text('“'+title+'”',595,484,36,blue);
-  text(en?'Successfully completed the HR Topics self-assessment shown above.':'mövzusu üzrə HR Topics testini uğurla tamamlayıb.',595,536,27,navy,990,'normal Arial');
+  text(courseEN?(en?'Completed all four modules and passed each module assessment.':'təliminin dörd modulunu tamamlayıb və bütün modul testlərini keçib.') : en?'Successfully completed the HR Topics self-assessment shown above.':'mövzusu üzrə HR Topics testini uğurla tamamlayıb.',595,536,27,navy,990,'normal Arial');
   disc(595,658,78,gold);disc(595,658,71,navy);
   text(Math.round(points/total*100)+'%',595,660,36,'white');
   text(points+' / '+total,595,692,19,gold);
@@ -345,8 +326,8 @@ function offerCertificate(topic,points,total){
   try{const records=JSON.parse(localStorage.getItem('hrRecords')||'[]');records.unshift({id,date,topic,score:points+'/'+total});localStorage.setItem('hrRecords',JSON.stringify(records.slice(0,100)))}catch{}
   let share=form.querySelector('a.share');
   if(!share){share=document.createElement('a');share.className='share';share.rel='noopener';form.append(share)}
-  share.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent('https://hrtopics.github.io/sertifikat.html');
-  share.textContent='LinkedIn-də test keçidini paylaş ↗';
+  share.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(courseEN?'https://hrtopics.github.io/telimler.html':'https://hrtopics.github.io/sertifikat.html');
+  share.textContent=courseEN?'LinkedIn-də təlimi paylaş ↗':'LinkedIn-də test keçidini paylaş ↗';
   text(en?'Self-assessment only. Participant identity has not been verified.':'Sənəd onlayn test nəticəsinə əsaslanır. İştirakçının şəxsiyyəti yoxlanılmayıb.',595,776,15,navy,950,'normal Arial');
   const link=document.createElement('a');
   link.href=URL.createObjectURL(pdfFromCanvas(canvas));
@@ -375,6 +356,25 @@ function pdfFromCanvas(canvas){
  write('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
  return new Blob(parts,{type:'application/pdf'});
 }
+window.hrBank={tests,topics,shuffled,offerCertificate};
+if(el('quiz')){
+const select=el('topic');
+select.replaceChildren(...topics.map((name,i)=>new Option(name+' · '+tests[i].length+' sual',String(i))));
+const summary=document.createElement('p');
+summary.textContent=topics.length+' mövzu · Cəmi '+tests.flat().length+' sual';
+select.closest('label').before(summary);
+function shuffleOptions(list){
+ const result=[...list];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+let index,score,list,missed,fullTest;
+const threshold=0.8;
+const rule=document.createElement('p');
+select.closest('label').after(rule);
 const area=el('question');
 function add(type,text,cls=''){
  const item=document.createElement(type);item.textContent=text;item.className=cls;area.append(item);return item;

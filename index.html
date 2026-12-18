@@ -33,7 +33,82 @@
 <circle cx="55" cy="55" r="19" fill="#314ee5"/><path stroke="#17244a" stroke-width="5" d="M475 40v60m-30-30h60m-51-21 42 42m0-42-42 42"/>
 </svg>
 </div>
-<div class="tiles"><a class="tile" href="meqaleler.html" target="_blank" rel="noopener"><span>Məqalələr ↗</span>HR strategiyası və liderlik</a>
+<style>
+.leadlink{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+.leadlink h2{margin:0}
+.leadlink a{color:#304ee2}
+#albums .album:nth-child(n+3){display:none}
+.compare{background:#142044;color:white;padding:clamp(22px,4vw,50px);border-radius:20px;margin-top:22px}
+.compare p{color:#eef2ff;margin:8px 0 22px}
+.compare small{color:#ffcc51}
+.compare h3{color:white;font-size:clamp(23px,3vw,35px)}
+.compare .track{background:#34456b;height:18px;border-radius:12px;margin:12px 0 22px}
+.track i{display:block;background:#70d9c0;border-radius:inherit;height:100%;width:50%}
+.compare .barlabel{display:flex;justify-content:space-between;gap:8px}
+.compare .barlabel strong{color:#ffcc51}
+</style>
+<script defer src="albums.js"></script><script defer src="hr.js?v=4"></script>
+<section id="infographics">
+<div class="leadlink"><h2>HR infoqrafikaları</h2><a target="_blank" rel="noopener" href="infoqrafikalar.html">Bölməni aç ↗</a></div>
+<div id="albums">
+<div class="album">
+<a class="sheets" target="_blank" rel="noopener" href="images/hr-inkisaf/" aria-label="HR-in 4 inkişaf mərhələsi, bütün slaydları aç"><img loading="lazy" width="1080" height="1350" src="images/hr-inkisaf/HR-1.png" alt=""><img loading="lazy" width="1080" height="1350" src="images/hr-inkisaf/HR-2.png" alt=""><img loading="lazy" width="1080" height="1350" src="images/hr-inkisaf/HR-3.png" alt=""></a>
+<div><small>5 slayd</small><h3>HR-in 4 inkişaf mərhələsi</h3>
+<a target="_blank" rel="noopener" href="images/hr-inkisaf/" class="btn">Slaydlara bax →</a></div>
+</div></div><div class="compare"><small>HR analitikası · Nümunə</small>
+<h3>Hansı komandada işçi dövriyyəsi daha yüksəkdir?</h3>
+<p>Bir ayda A komandasından 6, B komandasından isə 4 nəfər ayrılıb.</p>
+<div class="barlabel"><span>A · Orta işçi sayı 120</span><strong>5%</strong></div><div class="track"><i></i></div>
+<div class="barlabel"><span>B · Orta işçi sayı 40</span><strong>10%</strong></div><div class="track"><i style="width:100%;background:#ffcc51"></i></div>
+<p>B komandasından daha az adam ayrılsa da, dövriyyə faizi A komandasındakından iki dəfə yüksəkdir.</p>
+<a target="_blank" rel="noopener" href="ders.html">Nümunəni addım-addım araşdır ↗</a></div></section>
+<section id=articles>
+<div class="leadlink"><h2>Seçilmiş məqalələr</h2><a target="_blank" rel="noopener" href="meqaleler.html">Bölməni aç ↗</a></div>
+<div class=filters><input type=search id=search aria-label="Məqalə axtar" placeholder="Başlıq və ya mövzu üzrə axtar…"><select id=category aria-label="Mövzu"><option value="">Bütün mövzular</option></select></div>
+<p id=empty hidden role=status>Uyğun məqalə tapılmadı. Mövzunu dəyişin və ya axtarışı təmizləyin.</p>
+<div id=posts></div>
+<div class=grid>
+<a class=card target="_blank" rel="noopener" href="./blog/insan-resurslarinin-teskilati-idareetmede-istirak-seviyyesi.html">
+<svg viewBox="0 0 220 220"><rect x="30" y="130" width="68" height="68" fill="#102147"/><rect x="58" y="102" width="68" height="68" fill="#304fee"/><rect x="86" y="74" width="68" height="68" fill="#ff714e"/><rect x="114" y="46" width="68" height="68" fill="#ffcf51"/>
+</svg>
+<div><small>HR strategiyası</small>
+<h3>İnsan resurslarının təşkilati idarəetmədə iştirak səviyyəsi</h3>Oxu ↗
+</div></a>
+<a class=card target="_blank" rel="noopener" href="./blog/liderlik-uslublari-ve-onlarin-effektiv-oldugu-ve-olmadigi-situasiyalar.html">
+<svg viewBox="0 0 220 220"><circle cx="105" cy="108" r="83" fill="#ff774c"/><path d="M27 185L170 42M65 42H170V147" stroke="#152450" stroke-width="27" fill="none"/>
+</svg>
+<div><small>Liderlik</small>
+<h3>Liderlik üslubları və effektiv olduqları situasiyalar</h3>Oxu ↗
+</div></a>
+</div>
+</section>
+<section id=calc>
+<div class="leadlink"><h2>HR kalkulyatorları</h2><a target="_blank" rel="noopener" href="kalkulyatorlar.html">Bölməni aç ↗</a></div>
+<div class="grid panel">
+<div class=box><label>Göstərici<select id=metric></select></label><div id=fields></div>
+<button id=example>Nümunəni göstər</button> <button id=clear>Təmizlə</button></div>
+<div class=result><small id=measure></small><output id=value aria-live=polite></output>
+<p id=formula></p><p id=note></p></div></div></section>
+<section id=quiz><div class="leadlink"><h2>HR testləri</h2><a target="_blank" rel="noopener" href="testler.html">Bölməni aç ↗</a></div>
+<div class=box><label>Test seçin<select id=topic><option>HR analitikası</option><option>Liderlik və idarəetmə</option></select></label>
+<div id=question aria-live=polite></div></div></section>
+<section id=courses>
+<div class="leadlink"><h2>Təlimlər</h2><a target="_blank" rel="noopener" href="telimler.html">Bölməni aç ↗</a></div>
+<p>Qeydiyyat və əlavə məlumat üçün təlimin adını Instagram-da @hrpoints hesabına yazın.</p>
+<div class=grid>
+<div class=box><small>Təlim 01</small>
+<h3>Əmək qanunvericiliyi</h3>
+<p>Əmək müqaviləsi, iş vaxtı, məzuniyyət və əmək münasibətlərinə xitam məsələlərini praktik nümunələrlə öyrənin.</p>
+<a href="https://www.instagram.com/hrpoints/" target="_blank" rel="noopener">Instagram-da yazın ↗</a>
+</div>
+<div class=box><small>Təlim 02</small>
+<h3>İnsan resurslarının idarə edilməsi</h3>
+<p>İşə qəbul, yeni əməkdaşların uyğunlaşması, fəaliyyətin qiymətləndirilməsi və peşəkar inkişafın planlaşdırılması ilə tanış olun.</p>
+<a href="https://www.instagram.com/hrpoints/" target="_blank" rel="noopener">Instagram-da yazın ↗</a>
+</div>
+</div>
+</section>
+<h2>Bütün bölmələr</h2><div class="tiles"><a class="tile" href="meqaleler.html" target="_blank" rel="noopener"><span>Məqalələr ↗</span>HR strategiyası və liderlik</a>
 <a class="tile" href="kalkulyatorlar.html" target="_blank" rel="noopener"><span>Kalkulyatorlar ↗</span>HR göstəricilərini hesablayın</a>
 <a class="tile" href="testler.html" target="_blank" rel="noopener"><span>Testlər ↗</span>Biliklərinizi yoxlayın</a>
 <a class="tile" href="infoqrafikalar.html" target="_blank" rel="noopener"><span>İnfoqrafikalar ↗</span>HR mövzuları slaydlarla</a>

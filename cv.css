@@ -1,0 +1,53 @@
+#builder{padding-top:22px}
+.cvIntro,.cvTools,.downloads{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.cvIntro h1{margin:12px 0 22px;font-size:clamp(38px,5vw,60px)}
+.cvIntro p{max-width:500px}
+.designs,.studio,.fieldPair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.designs button{display:flex;gap:18px;align-items:center;padding:16px;text-align:left;font-size:19px;color:#142044}
+.designs button:hover,.designs button[aria-pressed=true]{border-color:#304ee2;box-shadow:inset 0 0 0 1px #304ee2;background:#eef2ff;color:#142044}
+.designs em{display:block;color:#485269;font-size:14px;font-weight:400;margin-top:6px}
+.designs i{width:54px;height:69px;flex:none;border:1px solid #d5dced;border-radius:4px;background:linear-gradient(#172442 0 0) center 9px/56% 5px no-repeat,repeating-linear-gradient(#a9b1c5 0 2px,transparent 2px 6px) center 22px/75% 38px no-repeat,white}
+.designs [data-design=modern] i{border-top:13px solid #2448d6;background-position:6px 5px,6px 16px}
+.designs [data-design=graduate] i{border-left:7px solid #087566;background-position:6px 10px,6px 22px}
+.cvTools{margin:8px 0 20px}
+.cvTools a,#blank,#clearCV,.removeCV{font-size:14px;color:#304ee2}
+#blank,#clearCV,.removeCV{background:none;border:0;padding:8px 0;text-decoration:underline}
+.studio{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start;gap:26px}
+#fieldsCV h2{font-size:26px;margin:0}
+#fieldsCV summary{font-weight:bold}
+#fieldsCV label{font-size:15px}
+#fieldsCV input,#fieldsCV textarea{font-size:16px;padding:11px;resize:vertical}
+#fieldsCV fieldset{border:0;border-bottom:1px solid #dde2ed;padding:0 0 12px;margin:0 0 16px;min-width:0}
+#fieldsCV legend{font-weight:bold;color:#304ee2;margin-bottom:14px}
+.fieldPair{grid-template-columns:repeat(2,minmax(0,1fr))}
+#previewBox{background:#e6eaf5;border-radius:18px;padding:clamp(15px,2vw,30px)}
+#previewBox .cvTools{margin-top:0}
+#paper{background:white;box-shadow:0 4px 18px #14204410;min-height:620px;padding:8%;font:15px/1.5 Arial,sans-serif;color:#202d40;white-space:pre-line;overflow-wrap:anywhere}
+#paper>div{margin-bottom:5px}
+#paper .name{font-size:2em;font-weight:700;line-height:1.2}
+#paper .role{font-size:1.18em;font-weight:600}
+#paper .contactLine,#paper .meta{font-size:.91em;color:#44536b}
+#paper .heading{font-size:1.02em;font-weight:bold;letter-spacing:.04em;border-bottom:1px solid currentColor;margin:20px 0 8px;padding-bottom:3px;break-after:avoid}
+#paper .entry{font-weight:bold;margin-top:10px;break-after:avoid}
+#paper.classic :is(.name,.role,.contactLine){text-align:center}
+#paper.classic .name{font-family:Georgia,serif}
+#paper.modern{border-top:9px solid #304ee2}
+#paper.modern :is(.name,.heading){color:#2446c2}
+#paper.graduate{border-left:8px solid #087566}
+#paper.graduate :is(.name,.heading){color:#086658}
+#paper.graduate .heading{border-bottom:0}
+.downloads{margin-top:14px}
+.downloads button{flex:1}
+#builder .privacy,#cvMsg{font-size:14px;line-height:1.5}
+#cvMsg{color:#962828}
+@media(max-width:850px){.studio{grid-template-columns:100%}.designs button{flex-direction:column;text-align:center;font-size:15px;gap:9px;padding:10px 4px}.designs{gap:6px}.designs em{font-size:12px}.cvIntro p{margin-top:0}.cvTools{gap:4px}#paper{font-size:14px;padding:7%;min-height:410px}}
+@page{size:A4;margin:17mm}
+@media print{
+html,html.night,body,html.night body{background:white!important;filter:none!important;width:100%;margin:0}
+#mast,footer,.way,.cvIntro,.designs,.cvTools,.downloads,#fieldsCV,#cvMsg,.privacy{display:none!important}
+#builder,#previewBox,.studio,#paper{display:block;background:white;padding:0;border-radius:0;min-height:0;box-shadow:none}
+#paper{font-size:11pt;orphans:3;widows:3}
+#paper.modern{padding-top:6mm}
+#paper.graduate{padding-left:6mm}
+#paper .name,#paper .role{break-after:avoid}
+}

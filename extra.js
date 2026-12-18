@@ -25,6 +25,7 @@ if(!$('toolsNav'))return;
 $('theme').onclick=()=>save('night',document.documentElement.classList.toggle('night'));
 const nav=$('toolsNav'),mast=$('mast'),groups=[...nav.querySelectorAll('details')],compact=matchMedia('(max-width:1160px)');
 const paths={
+ cv:'M4 2h16v20H4ZM14 8a2 2 0 1 1-4 0 2 2 0 1 1 4 0M8 15q4-6 8 0M8 18h8',
  look:'M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0',
  burger:'M3 5h18M3 12h18M3 19h18',
  theme:'M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z',

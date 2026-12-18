@@ -25,6 +25,7 @@ if(!$('toolsNav'))return;
 $('theme').onclick=()=>save('night',document.documentElement.classList.toggle('night'));
 const nav=$('toolsNav'),mast=$('mast'),groups=[...nav.querySelectorAll('details')],compact=matchMedia('(max-width:1160px)');
 const paths={
+ videolar:'M2 4h20v16H2ZM10 8l6 4-6 4Z',
  cv:'M4 2h16v20H4ZM14 8a2 2 0 1 1-4 0 2 2 0 1 1 4 0M8 15q4-6 8 0M8 18h8',
  look:'M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0',
  burger:'M3 5h18M3 12h18M3 19h18',
@@ -100,7 +101,7 @@ function translate(){
 translate();$('language').onchange=()=>{save('ui',$('language').value);translate()};
 const pages=[...document.querySelectorAll('#toolsNav a,#award')].map(a=>[a.dataset.ui,a.pathname]);
 function rows(dest,arr){dest.replaceChildren();for(const [name,path] of arr){let a=node('a',(name.split('|')[$('language').selectedIndex]||name.split('|')[0])+' ↗',dest);a.href=path;a.className='row';a.rel='noopener'}}
-let links=pages.slice(),articles=[];
+let links=pages.concat([['Müsahibədə nə deyim? · Video','/videolar.html#musahibe'],['HR biliyini sına! · Video','/videolar.html#test']]),articles=[];
 async function load(){
  const doc=async file=>new DOMParser().parseFromString(await get(file),'text/html');
  const [a,b]=await Promise.all([doc('meqaleler.html'),doc('kitabxana.html')]);

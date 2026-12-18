@@ -284,7 +284,82 @@ function shuffled(list){
  }
  return result;
 }
-let index,score,list,missed;
+let index,score,list,missed,fullTest;
+const threshold=0.8;
+const rule=document.createElement('p');
+select.closest('label').after(rule);
+function offerCertificate(topic,points,total){
+ const date=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Baku',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date()).replaceAll('/','.');
+ const form=add('form','');
+ form.style.cssText='background:#edf1ff;padding:20px;border-radius:16px;margin:16px 0';
+ form.innerHTML=`<h3>Təbriklər! Testi uğurla tamamladınız.</h3>
+ <label>Ad və soyad<input required maxlength="72" autocomplete="off" placeholder="Məsələn, Aysel Əliyeva"></label>
+ <button class="primary">Sertifikatı PDF kimi yüklə ↓</button>
+ <p style="font-size:14px">Adınız yalnız bu cihazda işlənir. Bu sənəd HR Topics özünüqiymətləndirmə testinin nəticəsini göstərir. Şəxsiyyət və nəticə müstəqil təsdiqlənmir.</p>`;
+ const input=form.querySelector('input');
+ input.oninput=()=>input.setCustomValidity('');
+ form.onsubmit=e=>{
+  e.preventDefault();
+  const name=input.value.normalize('NFC').trim().replace(/\s+/g,' ');
+  if(!/^[\p{L}][\p{L}\p{M} ’'.-]*$/u.test(name)||name.split(' ').filter(x=>/\p{L}/u.test(x)).length<2){
+   input.setCustomValidity('Adınızı və soyadınızı yazın.');input.reportValidity();return;
+  }
+  const canvas=document.createElement('canvas');
+  canvas.width=2382;canvas.height=1684;
+  const c=canvas.getContext('2d');
+  c.scale(2,2);
+  const blue='#304ee2',navy='#142044',gold='#ffca46',paper='#fffdf6';
+  function box(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
+  function disc(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
+  function text(str,x,y,size,color=navy,max=990,font='bold Arial'){
+   const [weight,family]=font.split(' ');
+   do{c.font=weight+' '+size--+'px '+family}while(c.measureText(str).width>max&&size>15);
+   c.textAlign='center';c.fillStyle=color;c.fillText(str,x,y,max);
+  }
+  box(0,0,1191,842,navy);box(18,18,1155,806,paper);
+  c.strokeStyle='#c8a34f';c.lineWidth=1.5;c.strokeRect(36,36,1119,770);
+  box(36,36,144,18,blue);box(180,36,74,18,gold);
+  box(937,788,74,18,gold);box(1011,788,144,18,blue);
+  box(508,75,65,50,blue);text('HR',540,111,30,'white');text('Topics',634,111,31);
+  text('UĞUR SERTİFİKATI',595,225,65);
+  text('ONLAYN  •  ÖZÜNÜQİYMƏTLƏNDİRMƏ',595,275,17,blue);
+  text(name,595,382,62,navy,982,'bold Georgia');
+  box(290,409,610,2,'#c8a34f');
+  text('“'+topic+'”',595,484,36,blue);
+  text('mövzusu üzrə HR Topics testini uğurla tamamlayıb.',595,536,27,navy,990,'normal Arial');
+  disc(595,658,78,gold);disc(595,658,71,navy);
+  text(Math.round(points/total*100)+'%',595,660,36,'white');
+  text(points+' / '+total,595,692,19,gold);
+  text('TAMAMLANMA TARİXİ',275,642,16,blue);text(date,275,685,25);
+  text('PLATFORMA',915,642,16,blue);text('hrtopics.github.io',915,685,24);
+  text('Sənəd onlayn test nəticəsinə əsaslanır. İştirakçının şəxsiyyəti yoxlanılmayıb.',595,776,15,navy,950,'normal Arial');
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(pdfFromCanvas(canvas));
+  link.download='HR-Topics-'+topic.replaceAll(' ','-')+'.pdf';
+  form.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
+ };
+}
+// Single A4 landscape page, embedded JPEG keeps Azerbaijani glyphs intact.
+function pdfFromCanvas(canvas){
+ const jpeg=Uint8Array.from(atob(canvas.toDataURL('image/jpeg',0.96).split(',')[1]),ch=>ch.charCodeAt(0));
+ const parts=[],offsets=[];
+ let size=0;
+ function write(v){parts.push(v);size+=typeof v==='string'?v.length:v.byteLength}
+ function obj(v){offsets.push(size);write(offsets.length+' 0 obj\n'+v+'\n')}
+ write('%PDF-1.4\n');
+ obj('<< /Type /Catalog /Pages 2 0 R >> endobj');
+ obj('<< /Type /Pages /Count 1 /Kids [3 0 R] >> endobj');
+ obj('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Img 4 0 R >> >> /Contents 5 0 R >> endobj');
+ obj('<< /Type /XObject /Subtype /Image /Width '+canvas.width+' /Height '+canvas.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream');
+ write(jpeg);write('\nendstream\nendobj\n');
+ const draw='q 842 0 0 595 0 0 cm /Img Do Q\n';
+ obj('<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream endobj');
+ const xref=size;
+ write('xref\n0 6\n0000000000 65535 f \n');
+ offsets.forEach(n=>write(String(n).padStart(10,'0')+' 00000 n \n'));
+ write('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+ return new Blob(parts,{type:'application/pdf'});
+}
 const area=el('question');
 function add(type,text,cls=''){
  const item=document.createElement(type);item.textContent=text;item.className=cls;area.append(item);return item;
@@ -294,6 +369,8 @@ function render(){
  area.replaceChildren();
  if(index===list.length){
   add('h3','Nəticə · '+score+' / '+list.length+' ('+Math.round(score/list.length*100)+'%)');
+  if(fullTest&&score>=Math.ceil(list.length*threshold))offerCertificate(topics[select.selectedIndex],score,list.length);
+  else add('p',fullTest?'Sertifikat almaq üçün tam testi yenidən işləyə bilərsiniz.':'Bu, məşq nəticəsidir. Sertifikat üçün tam testi tamamlayın.');
   if(missed.length){
    add('button','Səhv cavabları təkrarla ('+missed.length+')').onclick=()=>begin(missed);
   }
@@ -314,6 +391,8 @@ function render(){
  });
 }
 function begin(items){
+ fullTest=items===tests[select.selectedIndex];
+ rule.textContent=fullTest?'Sertifikat üçün '+items.length+' sualdan ən azı '+Math.ceil(items.length*threshold)+' düzgün cavab tələb olunur (80%).':'Məşq rejimi · Yalnız səhv cavablar təkrarlanır.';
  index=score=0;missed=[];
  list=shuffled(items).map(([q,options,key,why])=>{
   const answers=shuffled(options);

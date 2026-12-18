@@ -207,7 +207,7 @@ function display(){
  button('Bitir',()=>{if(confirm('Cavab sayı '+answers.filter(x=>x!==undefined).length+'/50. Sınağı bitirirsiniz?'))finish()});tick()
 }
 function startExam(){
- set=shuffled(tests.flatMap((l,t)=>shuffled(l).slice(0,5).map(q=>[...q,t,shuffled(q[1].map((_,i)=>i))])));
+ set=shuffled(tests.flatMap((l,t)=>window.hrBank.sample(l,5).map(q=>[...q,t,shuffled(q[1].map((_,i)=>i))])));
  pos=0;answers=[];end=Date.now()+45*60000;timer=setInterval(tick,1000);display()
 }
 button('Sınağa başla →',startExam).className='primary';

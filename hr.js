@@ -356,12 +356,23 @@ function pdfFromCanvas(canvas){
  write('trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
  return new Blob(parts,{type:'application/pdf'});
 }
-window.hrBank={tests,topics,shuffled,offerCertificate};
+if(window.extendTopics && (el('quiz')||el('exam')))window.extendTopics(tests);
+function sample(bank,n){
+ const seen=new Set(),chosen=[];
+ for(const item of shuffled(bank)){
+  const group=item[4]||item;
+  if(seen.has(group))continue;
+  seen.add(group);chosen.push(item.slice(0,4));
+  if(chosen.length===n)break;
+ }
+ return chosen;
+}
+window.hrBank={tests,topics,shuffled,offerCertificate,sample};
 if(el('quiz')){
 const select=el('topic');
-select.replaceChildren(...topics.map((name,i)=>new Option(name+' · '+tests[i].length+' sual',String(i))));
+select.replaceChildren(...topics.map((name,i)=>new Option(name+' · '+tests[i].length+' sualdan 20-si',String(i))));
 const summary=document.createElement('p');
-summary.textContent=topics.length+' mövzu · Cəmi '+tests.flat().length+' sual';
+summary.textContent=topics.length+' mövzu · Cəmi '+tests.flat().length+' sual · Hər cəhddə təsadüfi 20 sual';
 select.closest('label').before(summary);
 function shuffleOptions(list){
  const result=[...list];
@@ -405,8 +416,8 @@ function render(){
   };
  });
 }
-function begin(items){
- fullTest=items===tests[select.selectedIndex];
+function begin(items,graded=false){
+ fullTest=graded;
  rule.textContent=fullTest?'Sertifikat üçün '+items.length+' sualdan ən azı '+Math.ceil(items.length*threshold)+' düzgün cavab tələb olunur (80%).':'Məşq rejimi · Yalnız səhv cavablar təkrarlanır.';
  index=score=0;missed=[];
  list=shuffled(items).map(([q,options,key,why])=>{
@@ -415,7 +426,7 @@ function begin(items){
  });
  render();
 }
-function start(){begin(tests[select.selectedIndex])}
+function start(){begin(sample(tests[select.selectedIndex],20),true)}
 select.selectedIndex=Math.min(topics.length-1,Math.max(0,parseInt(new URLSearchParams(location.search).get('topic'))||0));
 select.onchange=start;start();
 }

@@ -73,3 +73,9 @@ main,footer{overflow-wrap:anywhere}
 #stats,#report{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 #stats>div,#report>div{padding:14px}
 }@media print{header,footer,.find,button,.home{display:none!important}html.night{filter:none;background:white}.skill{break-inside:avoid}}
+
+.home.way{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;margin:24px 0 16px;font:600 15px Arial,sans-serif}
+.home.way a{color:#2947c8;text-decoration:none}
+.home.way a:hover{text-decoration:underline}
+.home.way #goBack{background:#e7edff;border-radius:24px;padding:10px 16px}
+.home.way a+a+a{border-left:1px solid #c6ccdc;padding-left:16px}

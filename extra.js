@@ -8,6 +8,19 @@ function node(tag,t,root){const n=document.createElement(tag);n.textContent=t;ro
 const hist=cache('hrVisits',{});
 hist[location.pathname]=(hist[location.pathname]||0)+1;save('hrVisits',hist);
 document.documentElement.classList.toggle('night',cache('night',false));
+const back=$('goBack');
+if(back){
+ const k=Math.max(0,['az','en','ru'].indexOf(cache('ui','az')));
+ for(const a of back.parentElement.querySelectorAll('[data-ui]'))a.textContent=a.dataset.ui.split('|')[k];
+ back.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  const nav=window.navigation;
+  const previous=nav?.currentEntry ? nav.entries()[nav.currentEntry.index-1]?.url : document.referrer;
+  if(previous && new URL(previous,location.href).origin===location.origin && history.length>1){
+   e.preventDefault();history.back();
+  }
+ });
+}
 if(!$('toolsNav'))return;
 $('theme').onclick=()=>save('night',document.documentElement.classList.toggle('night'));
 const nav=$('toolsNav'),mast=$('mast'),groups=[...nav.querySelectorAll('details')],compact=matchMedia('(max-width:1160px)');
@@ -63,6 +76,8 @@ for(const d of groups){
 }
 function dismiss(){menu(false);search(false)}
 compact.onchange=dismiss;
+window.addEventListener('pageshow',dismiss);
+mast.addEventListener('click',e=>{if(e.target.closest('a'))dismiss()});
 document.addEventListener('click',e=>{if(!mast.contains(e.target))dismiss()});
 document.addEventListener('focusin',e=>{if(!mast.contains(e.target))dismiss();else if(!compact.matches)closeGroups(e.target.closest('details'))});
 document.addEventListener('keydown',e=>{
@@ -83,7 +98,7 @@ function translate(){
 }
 translate();$('language').onchange=()=>{save('ui',$('language').value);translate()};
 const pages=[...document.querySelectorAll('#toolsNav a,#award')].map(a=>[a.dataset.ui,a.pathname]);
-function rows(dest,arr){dest.replaceChildren();for(const [name,path] of arr){let a=node('a',(name.split('|')[$('language').selectedIndex]||name.split('|')[0])+' ↗',dest);a.href=path;a.className='row';a.target='_blank';a.rel='noopener'}}
+function rows(dest,arr){dest.replaceChildren();for(const [name,path] of arr){let a=node('a',(name.split('|')[$('language').selectedIndex]||name.split('|')[0])+' ↗',dest);a.href=path;a.className='row';a.rel='noopener'}}
 let links=pages.slice(),articles=[];
 async function load(){
  const doc=async file=>new DOMParser().parseFromString(await get(file),'text/html');
@@ -173,9 +188,9 @@ function finish(){
  const d=node('div','',area);d.className='skill';node('b',topics[i]+' · '+s*20+'%',d);
  const bar=node('progress','',d);bar.max=5;bar.value=s;
  if(s<4){
- const a=node('a','Məqalə ↗',d);a.href='/blog/'+slugs[i]+'.html';a.target='_blank';
- const b=node('a',' · Kitab ↗',d);b.href='/kitabxana.html#book'+books[i];b.target='_blank';
- const r=node('a',' · Test ↗',d);r.href='/testler.html?topic='+i;r.target='_blank'
+ const a=node('a','Məqalə ↗',d);a.href='/blog/'+slugs[i]+'.html';
+ const b=node('a',' · Kitab ↗',d);b.href='/kitabxana.html#book'+books[i];
+ const r=node('a',' · Test ↗',d);r.href='/testler.html?topic='+i;
  }
  });
  const details=node('details','',area);node('summary','Səhvlər və cavabsız suallar ('+(50-sum)+')',details);

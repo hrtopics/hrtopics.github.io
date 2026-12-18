@@ -344,7 +344,7 @@ function offerCertificate(topic,points,total){
   text('hrtopics.github.io',275,721,16,blue);
   try{const records=JSON.parse(localStorage.getItem('hrRecords')||'[]');records.unshift({id,date,topic,score:points+'/'+total});localStorage.setItem('hrRecords',JSON.stringify(records.slice(0,100)))}catch{}
   let share=form.querySelector('a.share');
-  if(!share){share=document.createElement('a');share.className='share';share.target='_blank';share.rel='noopener';form.append(share)}
+  if(!share){share=document.createElement('a');share.className='share';share.rel='noopener';form.append(share)}
   share.href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent('https://hrtopics.github.io/sertifikat.html');
   share.textContent='LinkedIn-də test keçidini paylaş ↗';
   text(en?'Self-assessment only. Participant identity has not been verified.':'Sənəd onlayn test nəticəsinə əsaslanır. İştirakçının şəxsiyyəti yoxlanılmayıb.',595,776,15,navy,950,'normal Arial');

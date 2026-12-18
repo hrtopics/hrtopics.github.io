@@ -49,30 +49,254 @@ el('fields').oninput=calculate;setup();
 
 }
 if(el("quiz")){
+const topics=["HR analitikası", "Liderlik və idarəetmə", "İşə qəbul və seçim", "İşə uyğunlaşma", "Performansın idarə edilməsi", "Təlim və inkişaf", "Əməkhaqqı və mükafatlandırma", "İşçi qüvvəsinin planlaşdırılması", "İşçi bağlılığı və motivasiya", "HR etikası və məlumatların idarə edilməsi"];
 const tests=[
- [
- ['Orta işçi sayı 200-dür. 12 nəfər ayrılıb. Dövriyyə neçə faizdir?',['12%','6%','16%'],1,'12 ÷ 200 × 100 = 6%.'],
- ['Ayrılma səviyyəsi 8%-dən 6%-ə düşüb. Fərq neçə faiz bəndidir?',['2','25','14'],0,'8 − 6 = 2 faiz bəndi. Nisbi azalma isə 25%-dir.'],
- ['Dörd işə qəbul üçün 2 400 AZN xərclənib. Bir nəfərə düşən xərc nə qədərdir?',['400 AZN','800 AZN','600 AZN'],2,'Ümumi xərci işə qəbul sayına bölürük.'],
- ['80 ştatın 72-si doludur. Vakansiya səviyyəsi nə qədərdir?',['90%','10%','8%'],1,'8 vakant ştatı 80-ə bölüb 100-ə vururuq.'],
- ['İki namizəd müvafiq olaraq 10 və 20 günə təklifi qəbul edib. Orta müddət nə qədərdir?',['15 gün','30 gün','10 gün'],0,'Günlərin cəmini namizədlərin sayına bölürük.']
- ],[
- ['Komandanın təcrübəsindən yararlanaraq birgə qərar vermək üçün hansı üslub uyğundur?',['Məcburedici','Demokratik','Yüksək temp tələb edən'],1,'Demokratik lider komandanı qərar prosesinə cəlb edir.'],
- ['Əməkdaşın uzunmüddətli inkişafına hansı yanaşma daha çox kömək edir?',['Yalnız nəticəni elan etmək','Bütün işi rəhbərin görməsi','Kouçinq və müntəzəm geribildirim'],2,'Kouçinq fərdi məqsədləri və məşqi birləşdirir.'],
- ['Hansı məqsəd daha aydın ölçülür?',['Üç ayda səhv payını 5%-dən 3%-ə endirmək','Daha yaxşı işləmək','Səyləri artırmaq'],0,'Başlanğıc, hədəf və müddət göstərilib.'],
- ['Komanda daxilində etimad zəifləyib. İlk addım nə ola bilər?',['Müzakirəni qadağan etmək','Əməkdaşları dinləyib narazılığın səbəbini öyrənmək','İş yükünü artırmaq'],1,'Dinləmə problemin səbəbini anlamağa kömək edir.'],
- ['Təlimdən sonra davranış dəyişikliyini hansı üsulla qiymətləndirmək olar?',['İştirakçıları saymaq','Təlimin xərcini hesablamaq','Eyni meyarlarla iş prosesini əvvəl və sonra müşahidə etmək'],2,'Müşahidə bacarığın işdə tətbiqini göstərir.']
- ]];
-let index,score;
+[
+["Orta işçi sayı 200-dür. 12 nəfər ayrılıb. Dövriyyə neçə faizdir?", ["12%", "6%", "16%"], 1, "12 ÷ 200 × 100 = 6%."],
+["Ayrılma səviyyəsi 8%-dən 6%-ə düşüb. Fərq neçə faiz bəndidir?", ["2", "25", "14"], 0, "8 − 6 = 2 faiz bəndi. Nisbi azalma isə 25%-dir."],
+["Dörd işə qəbul üçün 2 400 AZN xərclənib. Bir nəfərə düşən xərc nə qədərdir?", ["400 AZN", "800 AZN", "600 AZN"], 2, "Ümumi xərci işə qəbul sayına bölürük."],
+["80 ştatın 72-si doludur. Vakansiya səviyyəsi nə qədərdir?", ["90%", "10%", "8%"], 1, "8 vakant ştatı 80-ə bölüb 100-ə vururuq."],
+["İki namizəd müvafiq olaraq 10 və 20 günə təklifi qəbul edib. Orta müddət nə qədərdir?", ["15 gün", "30 gün", "10 gün"], 0, "Günlərin cəmini namizədlərin sayına bölürük."],
+["500 planlı saatın 25-i itirilib. İtki faizi nədir?", ["5%", "20%", "25%"], 0, "25 ÷ 500 × 100 = 5%."],
+["10, 12 və 50 günlük seçim müddətlərinin medianı neçə gündür?", ["12", "24", "10"], 0, "Sıralanmış üç qiymətdən ortada yerləşən 12 mediandır."],
+["Ayın əvvəlində 90, sonunda 110 işçi var. İki sayın ədədi ortası neçədir?", ["100", "20", "105"], 0, "(90 + 110) ÷ 2 = 100."],
+["40 təklifdən 30-u qəbul edilib. Qəbul faizi nədir?", ["75%", "25%", "30%"], 0, "30 təklifi bütün 40 təklifə bölürük."],
+["200 müraciətdən 8 nəfər işə götürülüb. Seçim faizi nədir?", ["4%", "8%", "25%"], 0, "8 ÷ 200 = 0,04."],
+["60 əməkdaşın 45-i sorğunu tamamlayıb. Cavab faizi nədir?", ["75%", "15%", "45%"], 0, "45 ÷ 60 = 0,75."],
+["50 yeni işçidən 6-sı ilk 90 gündə ayrılıb. Neçə faizi qalıb?", ["88%", "94%", "12%"], 0, "44 nəfərdən ibarət qalıq qrup ilkin sayın 88%-dir."],
+["İşə qəbul müddəti 40 gündən 30 günə enib. Nisbi azalma nədir?", ["25%", "10%", "33,3%"], 0, "Fərq olan 10 günü ilkin 40 günə bölürük."],
+["Bir ayda 120 saat təlimi 30 nəfər arasında böləndə orta göstərici nədir?", ["4 saat", "3 saat", "6 saat"], 0, "120 ÷ 30 = 4."],
+["100 cavabın 55-i tərəfdar, 20-si tənqidçidir. eNPS neçədir?", ["35", "55", "75"], 0, "Tərəfdarların faizindən tənqidçilərin faizi çıxılır."],
+["Şöbələr üzrə dövriyyəni müqayisə etmək üçün hansı qrafik uyğundur?", ["Sütun", "Dairəvi", "Səpələnmə"], 0, "Ayrı qrupların səviyyələri sütunlarla müqayisə olunur."],
+["İki ədədi göstəricinin əlaqəsini hansı qrafik göstərir?", ["Səpələnmə", "Dairəvi", "Təşkilati sxem"], 0, "Hər nöqtə eyni müşahidəyə aid iki qiyməti göstərir."],
+["İşçi reyestrində eyniadlı şəxsləri necə ayıraq?", ["Unikal işçi kodu ilə", "Şöbə adı ilə", "Vəzifə ilə"], 0, "Unikal kod hər əməkdaşı ayrıca tanıdır."],
+["Təlim saatı ilə nəticə arasında müsbət korrelyasiya nə göstərir?", ["Birlikdə artma meylini", "Səbəbin sübutunu", "Eyni ölçü vahidini"], 0, "Əlaqəyə başqa amillər də təsir edə bilər."],
+["10 nəfərlik qrupda 80%, 90 nəfərlik qrupda 60% razıdır. Ümumi razılıq neçədir?", ["62%", "70%", "68%"], 0, "8 və 54 nəfərin cəmi 100 nəfərdən 62-dir."]
+],
+[
+["Komandanın təcrübəsindən yararlanaraq birgə qərar vermək üçün hansı üslub uyğundur?", ["Məcburedici", "Demokratik", "Yüksək temp tələb edən"], 1, "Demokratik lider komandanı qərar prosesinə cəlb edir."],
+["Əməkdaşın uzunmüddətli inkişafına hansı yanaşma daha çox kömək edir?", ["Yalnız nəticəni elan etmək", "Bütün işi rəhbərin görməsi", "Kouçinq və müntəzəm geribildirim"], 2, "Kouçinq fərdi məqsədləri və məşqi birləşdirir."],
+["Hansı məqsəd daha aydın ölçülür?", ["Üç ayda səhv payını 5%-dən 3%-ə endirmək", "Daha yaxşı işləmək", "Səyləri artırmaq"], 0, "Başlanğıc, hədəf və müddət göstərilib."],
+["Komanda daxilində etimad zəifləyib. İlk addım nə ola bilər?", ["Müzakirəni qadağan etmək", "Əməkdaşları dinləyib narazılığın səbəbini öyrənmək", "İş yükünü artırmaq"], 1, "Dinləmə problemin səbəbini anlamağa kömək edir."],
+["Təlimdən sonra davranış dəyişikliyini hansı üsulla qiymətləndirmək olar?", ["İştirakçıları saymaq", "Təlimin xərcini hesablamaq", "Eyni meyarlarla iş prosesini əvvəl və sonra müşahidə etmək"], 2, "Müşahidə bacarığın işdə tətbiqini göstərir."],
+["Yeni işçiyə tanış olmadığı prosesi ilk dəfə necə həvalə etmək məqsədəuyğundur?", ["Nümunə və yoxlama vaxtı verməklə", "Yalnız son tarixi bildirməklə", "İlk yoxlamanı ilin sonuna saxlamaqla"], 0, "İlkin nümunə gözləntiləri aydınlaşdırır."],
+["Təcrübəli əməkdaşa səlahiyyət ötürərkən nə dəqiqləşdirilməlidir?", ["Qərar sərhədləri", "Hər addım üçün ayrıca icazə", "Yalnız vəzifə adı"], 0, "Əməkdaş hansı qərarı özü verə biləcəyini bilməlidir."],
+["İki şöbə eyni resursu istəyir. Ortaq qərara nə kömək edər?", ["Təsir və təcililik meyarları", "Ən uzun təqdimat", "Şöbə adlarının sırası"], 0, "Ortaq meyarlar alternativləri müqayisə etməyə imkan verir."],
+["Kouçinq üçün hansı sual daha açıqdır?", ["Hansı həll yollarını görürsən?", "Mənimlə razısan?", "İşi bitirdinmi?"], 0, "Açıq sual alternativləri düşünməyə imkan yaradır."],
+["Rəhbər əməkdaşın hər kiçik qərarını özü təsdiqləyir. Bu hansı davranışdır?", ["Mikroidarəetmə", "Mentorluq", "Səlahiyyət ötürülməsi"], 0, "Xırda addımlara həddən artıq nəzarət müstəqilliyi məhdudlaşdırır."],
+["İclasda hamı rəhbərin fikrini təkrarlayır. Müstəqil fikirləri necə toplamaq olar?", ["Əvvəlcə fərdi yazılı rəy almaq", "Rəhbərin mövqeyini yenidən oxumaq", "Yalnız açıq səsvermə keçirmək"], 0, "İlkin fərdi cavablar qrup təsirini azalda bilər."],
+["Təcili hadisədə saniyələr vacibdir. Hansı yanaşma daha operativdir?", ["Aydın əmrlər və rol bölgüsü", "Geniş konsensus axtarışı", "Növbəti iclası gözləmək"], 0, "Vaxt məhdudluğu sürətli koordinasiya tələb edir."],
+["İki əməkdaşın tapşırıqları üst-üstə düşür. İlk addım nədir?", ["Məsuliyyətləri dəqiqləşdirmək", "Hər ikisinə yeni titul vermək", "İclas sayını artırmaq"], 0, "İşin sahibini müəyyənləşdirmək təkrarı azaldır."],
+["Rəhbər öz səhvini açıq etiraf edir. Hansı davranışa nümunə göstərir?", ["Hesabatlılıq", "Rəqabət", "Mərkəzləşdirmə"], 0, "Rəhbər öz qərarının nəticəsinə görə məsuliyyət götürür."],
+["Komanda məqsədini gündəlik işlə necə bağlamaq olar?", ["Tapşırığın nəticəyə töhfəsini göstərmək", "Yalnız missiyanı əzbərlətmək", "Bütün tapşırıqlara eyni prioritet vermək"], 0, "Əlaqə əməkdaşa işin məqsədini göstərir."],
+["Hansı təşəkkür ifadəsi daha konkretdir?", ["Səhvi vaxtında tapıb gecikməni önlədin", "Yaxşısan", "Həmişə belə ol"], 0, "Davranış və onun təsiri birlikdə göstərilir."],
+["Komandanın fərqli hazırlıq səviyyələrinə uyğun rəhbərlik necə adlanır?", ["Situativ liderlik", "Dəyişməz direktiv üslub", "Formal iyerarxiya"], 0, "Dəstək və istiqamətləndirmə ehtiyaca uyğun dəyişir."],
+["Mentorun xüsusilə faydalı töhfəsi nədir?", ["Öz təcrübəsindən yol göstərmək", "İşçini hər gün qiymətləndirmək", "Onun işini daimi əvəz etmək"], 0, "Mentor təcrübəsini inkişaf üçün bölüşür."],
+["Qərardan sonra icranı izləmək üçün nə qeyd edilməlidir?", ["Məsul şəxs və son tarix", "Yalnız iştirakçı sayı", "Yalnız iclasın müddəti"], 0, "İşin sahibi və vaxtı izləməni mümkün edir."],
+["Hansı ifadə psixoloji təhlükəsizliyi dəstəkləyir?", ["Bu qərarda hansı riski gözdən qaçırmışıq?", "Etiraz edən varmı, tez bitirək?", "Qərarı şübhə altına almayın"], 0, "Risklər barədə açıq danışmağa dəvət edilir."]
+],
+[
+["Vəzifənin gündəlik tapşırıqları araşdırılır. Hansı anlayışa uyğundur?", ["İş təhlili", "Namizəd axtarışı", "İlkin seçim", "İş təklifi"], 0, "İşin məzmunu və tələbləri müəyyənləşdirilir."],
+["Uyğun mütəxəssislərlə peşəkar şəbəkədə əlaqə yaradılır. Hansı anlayışa uyğundur?", ["İş təhlili", "Namizəd axtarışı", "İlkin seçim", "İş təklifi"], 1, "Məqsəd potensial namizədləri cəlb etməkdir."],
+["CV-lər əvvəlcədən müəyyən edilmiş minimum tələblərlə tutuşdurulur. Hansı anlayışa uyğundur?", ["İş təhlili", "Namizəd axtarışı", "İlkin seçim", "İş təklifi"], 2, "Əsas uyğunluq meyarları ilk mərhələdə yoxlanılır."],
+["Seçilən şəxsə maaş və başlama tarixi yazılı təqdim olunur. Hansı anlayışa uyğundur?", ["İş təhlili", "Namizəd axtarışı", "İlkin seçim", "İş təklifi"], 3, "Namizədə konkret şərtlər təklif edilir."],
+["“Son dəfə müştəri şikayətini necə həll etdiniz?” Hansı anlayışa uyğundur?", ["Davranış sualı", "Situativ sual", "İş nümunəsi", "Strukturlaşdırılmış müsahibə"], 0, "Keçmişdə baş vermiş konkret hadisə soruşulur."],
+["“İki təcili tapşırıq eyni anda gəlsə, nə edərdiniz?” Hansı anlayışa uyğundur?", ["Davranış sualı", "Situativ sual", "İş nümunəsi", "Strukturlaşdırılmış müsahibə"], 1, "Namizəd ehtimal olunan vəziyyətə cavab verir."],
+["Analitik namizədə sınaq məlumatlarından hesabat hazırlamaq tapşırılır. Hansı anlayışa uyğundur?", ["Davranış sualı", "Situativ sual", "İş nümunəsi", "Strukturlaşdırılmış müsahibə"], 2, "Bacarıq real işə bənzər tapşırıqla ölçülür."],
+["Bütün namizədlərə eyni əsas suallar verilir və vahid bal şkalası tətbiq olunur. Hansı anlayışa uyğundur?", ["Davranış sualı", "Situativ sual", "İş nümunəsi", "Strukturlaşdırılmış müsahibə"], 3, "Standart sual və meyarlar müqayisəni asanlaşdırır."],
+["Gözəl nitqə görə namizədin texniki biliyi də yüksək qiymətləndirilir. Hansı anlayışa uyğundur?", ["Halo effekti", "Oxşarlıq qərəzi", "Təsdiqləmə qərəzi", "Kontrast effekti"], 0, "Bir müsbət keyfiyyət digər meyarlara yayılır."],
+["Müsahibəçi öz universitetinin məzununa əlavə üstünlük verir. Hansı anlayışa uyğundur?", ["Halo effekti", "Oxşarlıq qərəzi", "Təsdiqləmə qərəzi", "Kontrast effekti"], 1, "Ortaq keçmiş qərara təsir edir."],
+["Müsahibəçi ilkin fikrini dəstəkləyən faktları seçib əks dəlilləri kənarda qoyur. Hansı anlayışa uyğundur?", ["Halo effekti", "Oxşarlıq qərəzi", "Təsdiqləmə qərəzi", "Kontrast effekti"], 2, "Mövcud inancı təsdiqləyən məlumat seçilir."],
+["Orta səviyyəli namizəd çox zəif namizəddən sonra əla görünür. Hansı anlayışa uyğundur?", ["Halo effekti", "Oxşarlıq qərəzi", "Təsdiqləmə qərəzi", "Kontrast effekti"], 3, "Əvvəlki namizədlə müqayisə balı dəyişir."],
+["Vakansiya yalnız mövcud işçilərə açılır. Hansı anlayışa uyğundur?", ["Daxili müsabiqə", "Əməkdaş tövsiyəsi", "Kampusda işə qəbul", "İstedad bazası"], 0, "Namizədlər təşkilat daxilindən seçilir."],
+["Komanda üzvü keçmiş həmkarını vakansiyaya yönləndirir. Hansı anlayışa uyğundur?", ["Daxili müsabiqə", "Əməkdaş tövsiyəsi", "Kampusda işə qəbul", "İstedad bazası"], 1, "Namizəd işçi vasitəsilə tanınır."],
+["Şirkət universitetin karyera günündə məzunlarla görüşür. Hansı anlayışa uyğundur?", ["Daxili müsabiqə", "Əməkdaş tövsiyəsi", "Kampusda işə qəbul", "İstedad bazası"], 2, "Axtarış təhsil müəssisəsində aparılır."],
+["Gələcək vakansiyalar üçün maraqlı namizədlərin razılıqla saxlanan siyahısı yaradılır. Hansı anlayışa uyğundur?", ["Daxili müsabiqə", "Əməkdaş tövsiyəsi", "Kampusda işə qəbul", "İstedad bazası"], 3, "Sonrakı axtarış üçün namizəd ehtiyatı formalaşır."],
+["Eyni bacarıq sabit şəraitdə təkrar ölçüləndə yaxın nəticələr alınır. Hansı anlayışa uyğundur?", ["Etibarlılıq", "Proqnozlaşdırıcı keçərlilik", "Namizəd təcrübəsi", "İşəgötürən brendi"], 0, "Ölçmənin sabitliyi yoxlanır."],
+["Seçim balının sonrakı iş nəticəsini nə dərəcədə proqnozlaşdırdığı araşdırılır. Hansı anlayışa uyğundur?", ["Etibarlılıq", "Proqnozlaşdırıcı keçərlilik", "Namizəd təcrübəsi", "İşəgötürən brendi"], 1, "Test gələcək performansla tutuşdurulur."],
+["Müraciət edənlərdən müsahibə və cavab müddəti barədə rəy alınır. Hansı anlayışa uyğundur?", ["Etibarlılıq", "Proqnozlaşdırıcı keçərlilik", "Namizəd təcrübəsi", "İşəgötürən brendi"], 2, "Seçim prosesinin namizəd tərəfindən necə yaşandığı ölçülür."],
+["Əmək bazarında şirkətin iş yeri kimi nüfuzu araşdırılır. Hansı anlayışa uyğundur?", ["Etibarlılıq", "Proqnozlaşdırıcı keçərlilik", "Namizəd təcrübəsi", "İşəgötürən brendi"], 3, "Diqqət təşkilatın işəgötürən kimi imicinə yönəlir."]
+],
+[
+["Yeni işçinin gəlişindən əvvəl kompüteri və girişləri hazırlanır. Hansı anlayışa uyğundur?", ["İşə başlamazdan əvvəl hazırlıq", "İlk gün tanışlığı", "İş başında öyrənmə", "Yekun uyğunlaşma görüşü"], 0, "Resurslar ilk gündən istifadəyə hazır olur."],
+["İlk səhər əməkdaşa ofis və komanda təqdim edilir. Hansı anlayışa uyğundur?", ["İşə başlamazdan əvvəl hazırlıq", "İlk gün tanışlığı", "İş başında öyrənmə", "Yekun uyğunlaşma görüşü"], 1, "Məqsəd yeni mühitlə tanışlıqdır."],
+["Əməkdaş müştəri sorğusunu təlimçinin yanında özü cavablandırır. Hansı anlayışa uyğundur?", ["İşə başlamazdan əvvəl hazırlıq", "İlk gün tanışlığı", "İş başında öyrənmə", "Yekun uyğunlaşma görüşü"], 2, "Bacarıq tapşırığı icra etməklə inkişaf edir."],
+["İlkin plan bitdikdə əldə olunan nəticələr və növbəti hədəflər müzakirə olunur. Hansı anlayışa uyğundur?", ["İşə başlamazdan əvvəl hazırlıq", "İlk gün tanışlığı", "İş başında öyrənmə", "Yekun uyğunlaşma görüşü"], 3, "Uyğunlaşma mərhələsinə yekun vurulur."],
+["Komanda daxilində ilk ayın iş prioritetlərini və qəbul meyarlarını müəyyən edir. Hansı anlayışa uyğundur?", ["Birbaşa rəhbər", "Dəstəkçi həmkar", "İT xidməti", "HR koordinatoru"], 0, "Tapşırıqların nəticəsinə rəhbər cavabdehdir."],
+["Yeni gələnə qeyri-rəsmi komanda adətlərini və gündəlik qaydaları izah edir. Hansı anlayışa uyğundur?", ["Birbaşa rəhbər", "Dəstəkçi həmkar", "İT xidməti", "HR koordinatoru"], 1, "Həmkar gündəlik uyğunlaşmanı asanlaşdırır."],
+["İstifadəçi hesabındakı texniki nasazlığı aradan qaldırır. Hansı anlayışa uyğundur?", ["Birbaşa rəhbər", "Dəstəkçi həmkar", "İT xidməti", "HR koordinatoru"], 2, "Sistemə qoşulma texniki dəstək tələb edir."],
+["Bütün şöbələr üzrə ümumi adaptasiya proqramının icrasını əlaqələndirir. Hansı anlayışa uyğundur?", ["Birbaşa rəhbər", "Dəstəkçi həmkar", "İT xidməti", "HR koordinatoru"], 3, "HR ümumi prosesi koordinasiya edir."],
+["Yeni əməkdaş təcrübəli həmkarın prosesi necə apardığını izləyir. Hansı anlayışa uyğundur?", ["İş müşahidəsi", "Əks nümayiş", "Müstəqil icra", "Birgə icra"], 0, "Öyrənən bu mərhələdə müşahidəçidir."],
+["Təlimdən sonra yeni əməkdaş üsulu öyrəndiyini göstərmək üçün təlimçiyə nümayiş etdirir. Hansı anlayışa uyğundur?", ["İş müşahidəsi", "Əks nümayiş", "Müstəqil icra", "Birgə icra"], 1, "Təlimçi bacarığın mənimsənilməsini görür."],
+["Əməkdaş həftəlik hesabatı heç bir kömək almadan tamamlayır. Hansı anlayışa uyğundur?", ["İş müşahidəsi", "Əks nümayiş", "Müstəqil icra", "Birgə icra"], 2, "İş sərbəst görülür."],
+["İki əməkdaş eyni sifarişi addımları bölüşərək birlikdə hazırlayır. Hansı anlayışa uyğundur?", ["İş müşahidəsi", "Əks nümayiş", "Müstəqil icra", "Birgə icra"], 3, "Hər iki tərəf icrada iştirak edir."],
+["Yeni əməkdaş hansı qərarı özü verə biləcəyini bilmir. Hansı anlayışa uyğundur?", ["Rol aydınlığı", "Sosial inteqrasiya", "Resurslara çıxış", "Proses biliyi"], 0, "Səlahiyyət sərhədləri aydınlaşdırılmalıdır."],
+["Yeni gələn özünü komandanın bir hissəsi kimi hiss etmir. Hansı anlayışa uyğundur?", ["Rol aydınlığı", "Sosial inteqrasiya", "Resurslara çıxış", "Proses biliyi"], 1, "Əlaqə və aidiyyət dəstəklənməlidir."],
+["İşçi istifadə edəcəyi qovluğu bilir, lakin onu açmağa icazəsi yoxdur. Hansı anlayışa uyğundur?", ["Rol aydınlığı", "Sosial inteqrasiya", "Resurslara çıxış", "Proses biliyi"], 2, "Maneə giriş hüququ ilə bağlıdır."],
+["Sistem işləyir, amma əməkdaş müraciəti hansı ardıcıllıqla emal edəcəyini bilmir. Hansı anlayışa uyğundur?", ["Rol aydınlığı", "Sosial inteqrasiya", "Resurslara çıxış", "Proses biliyi"], 3, "İş axınının addımları izah edilməlidir."],
+["İlk gündən sərbəst işləmə meyarına çatana qədər keçən günlər hesablanır. Hansı anlayışa uyğundur?", ["Müstəqilliyə çatma müddəti", "Erkən ayrılma faizi", "Tamamlama faizi", "Uyğunlaşmadan məmnunluq"], 0, "Göstərici sərbəst fəaliyyətə keçidi ölçür."],
+["İlk üç ayda gedənlərin yeni başlayanlara nisbəti ölçülür. Hansı anlayışa uyğundur?", ["Müstəqilliyə çatma müddəti", "Erkən ayrılma faizi", "Tamamlama faizi", "Uyğunlaşmadan məmnunluq"], 1, "İlkin dövr ərzində ayrılanlar hesablanır."],
+["Proqramı bitirənlərin sayı qeydiyyatdan keçənlərin sayına bölünür. Hansı anlayışa uyğundur?", ["Müstəqilliyə çatma müddəti", "Erkən ayrılma faizi", "Tamamlama faizi", "Uyğunlaşmadan məmnunluq"], 2, "Proqramı sona çatdıranların payı tapılır."],
+["Yeni əməkdaşlar proqramın faydalılığını beşballıq şkalada dəyərləndirirlər. Hansı anlayışa uyğundur?", ["Müstəqilliyə çatma müddəti", "Erkən ayrılma faizi", "Tamamlama faizi", "Uyğunlaşmadan məmnunluq"], 3, "İştirakçıların subyektiv rəyi toplanır."]
+],
+[
+["Proqramın əsas məqsədi olan 100 yeni müştərinin qazanılması izlənir. Hansı anlayışa uyğundur?", ["Nəticə göstəricisi", "Fəaliyyət göstəricisi", "Keyfiyyət göstəricisi", "Vaxt göstəricisi"], 0, "Hədəflənmiş yekun nailiyyət ölçülür."],
+["Satış əməkdaşının etdiyi zənglər sayılır. Hansı anlayışa uyğundur?", ["Nəticə göstəricisi", "Fəaliyyət göstəricisi", "Keyfiyyət göstəricisi", "Vaxt göstəricisi"], 1, "Göstərici görülən fəaliyyətin həcmini ölçür."],
+["Düzəlişsiz qəbul edilən sənədlərin payı ölçülür. Hansı anlayışa uyğundur?", ["Nəticə göstəricisi", "Fəaliyyət göstəricisi", "Keyfiyyət göstəricisi", "Vaxt göstəricisi"], 2, "Sənədlərin tələbə uyğunluğu yoxlanılır."],
+["Sorğuya ilk cavabadək keçən dəqiqələr izlənir. Hansı anlayışa uyğundur?", ["Nəticə göstəricisi", "Fəaliyyət göstəricisi", "Keyfiyyət göstəricisi", "Vaxt göstəricisi"], 3, "Xidmətin sürəti ölçülür."],
+["Əməkdaş öz nəticələrini meyarlarla müqayisə edir. Hansı anlayışa uyğundur?", ["Özünüqiymətləndirmə", "Həmkar rəyi", "360 dərəcə qiymətləndirmə", "Kalibrləmə"], 0, "Qiymətləndirən şəxsin özüdür."],
+["Eyni səviyyədə işləyən komanda yoldaşları bir-birinə rəy verir. Hansı anlayışa uyğundur?", ["Özünüqiymətləndirmə", "Həmkar rəyi", "360 dərəcə qiymətləndirmə", "Kalibrləmə"], 1, "Rəy eyni səviyyəli əməkdaşlardan gəlir."],
+["Rəhbər, tabelikdə olanlar və həmkarlar bir şəxsə rəy verir. Hansı anlayışa uyğundur?", ["Özünüqiymətləndirmə", "Həmkar rəyi", "360 dərəcə qiymətləndirmə", "Kalibrləmə"], 2, "Bir neçə istiqamətdən məlumat toplanır."],
+["Şöbə müdirləri eyni meyarın fərqli tətbiqini nümunələrlə müzakirə edirlər. Hansı anlayışa uyğundur?", ["Özünüqiymətləndirmə", "Həmkar rəyi", "360 dərəcə qiymətləndirmə", "Kalibrləmə"], 3, "Məqsəd bal standartlarını uyğunlaşdırmaqdır."],
+["İlin nəticəsini yalnız son həftədəki uğursuzluq müəyyən edir. Hansı anlayışa uyğundur?", ["Son hadisə qərəzi", "Mərkəzə meyil", "Həddən artıq yumşaqlıq", "Həddən artıq sərtlik"], 0, "Ən yeni hadisə bütün ili kölgədə qoyur."],
+["Nəticələr fərqli olsa da, hamıya orta bal verilir. Hansı anlayışa uyğundur?", ["Son hadisə qərəzi", "Mərkəzə meyil", "Həddən artıq yumşaqlıq", "Həddən artıq sərtlik"], 1, "Qiymətləndirən şkalanın orta hissəsində qalır."],
+["Meyarlar ödənməsə də, rəhbər hər kəsə maksimum bal yazır. Hansı anlayışa uyğundur?", ["Son hadisə qərəzi", "Mərkəzə meyil", "Həddən artıq yumşaqlıq", "Həddən artıq sərtlik"], 2, "Ballar süni şəkildə yüksəldilir."],
+["Əla nəticələr belə əsas olmadan daim aşağı qiymətləndirilir. Hansı anlayışa uyğundur?", ["Son hadisə qərəzi", "Mərkəzə meyil", "Həddən artıq yumşaqlıq", "Həddən artıq sərtlik"], 3, "Ballar dəlillərin göstərdiyindən aşağıdır."],
+["Layihə başlamazdan əvvəl səhv payı 8% olub. Hansı anlayışa uyğundur?", ["İlkin səviyyə", "Hədəf", "Faktiki nəticə", "Hədəfdən kənarlaşma"], 0, "Bu, müqayisə üçün başlanğıc nöqtəsidir."],
+["Komanda ilin sonuna səhv payını 3%-ə endirməyi planlaşdırır. Hansı anlayışa uyğundur?", ["İlkin səviyyə", "Hədəf", "Faktiki nəticə", "Hədəfdən kənarlaşma"], 1, "Arzu olunan səviyyə əvvəlcədən seçilir."],
+["İlin son ölçməsində səhv payı 4% çıxıb. Hansı anlayışa uyğundur?", ["İlkin səviyyə", "Hədəf", "Faktiki nəticə", "Hədəfdən kənarlaşma"], 2, "Ölçülmüş yekun dəyər göstərilir."],
+["4% faktiki nəticə ilə 3% plan arasında 1 faiz bəndi fərq var. Hansı anlayışa uyğundur?", ["İlkin səviyyə", "Hədəf", "Faktiki nəticə", "Hədəfdən kənarlaşma"], 3, "Faktiki dəyər hədəflə müqayisə edilir."],
+["“Dünənki cədvəldə iki şöbənin məlumatı çatışmırdı.” Hansı anlayışa uyğundur?", ["Konkret müşahidə", "Təsirin izahı", "Açıq sual", "Razılaşdırılmış addım"], 0, "Yoxlanıla bilən fakt göstərilir."],
+["“Buna görə yekun hesabatı bir gün gec təqdim etdik.” Hansı anlayışa uyğundur?", ["Konkret müşahidə", "Təsirin izahı", "Açıq sual", "Razılaşdırılmış addım"], 1, "Hadisənin nəticəsi izah edilir."],
+["“Məlumatları toplamağa nə mane oldu?” Hansı anlayışa uyğundur?", ["Konkret müşahidə", "Təsirin izahı", "Açıq sual", "Razılaşdırılmış addım"], 2, "Cavabın məzmunu əvvəlcədən məhdudlaşdırılmır."],
+["“Razılaşdıq ki, növbəti cümə siyahını birlikdə yoxlayacağıq.” Hansı anlayışa uyğundur?", ["Konkret müşahidə", "Təsirin izahı", "Açıq sual", "Razılaşdırılmış addım"], 3, "Gələcək fəaliyyət və vaxt müəyyənləşdirilir."]
+],
+[
+["İştirakçılar təlimçinin izahını qiymətləndirirlər. Hansı anlayışa uyğundur?", ["Reaksiya", "Öyrənmə", "Davranış", "Təşkilati nəticə"], 0, "Təlimə münasibət ölçülür."],
+["Kursdan əvvəl və sonra bilik testi aparılır. Hansı anlayışa uyğundur?", ["Reaksiya", "Öyrənmə", "Davranış", "Təşkilati nəticə"], 1, "Mənimsənilən bilik müqayisə edilir."],
+["Rəhbər yeni üsulun bir ay sonra işdə tətbiqini müşahidə edir. Hansı anlayışa uyğundur?", ["Reaksiya", "Öyrənmə", "Davranış", "Təşkilati nəticə"], 2, "Öyrənilənin işə keçidi yoxlanır."],
+["Təlimdən sonra şöbə üzrə məhsul itkilərinin dəyişməsi izlənir. Hansı anlayışa uyğundur?", ["Reaksiya", "Öyrənmə", "Davranış", "Təşkilati nəticə"], 3, "Şöbə nəticəsi ölçülür, səbəb ayrıca araşdırılmalıdır."],
+["Əməkdaş təcrübə qazanmaq üçün növbə ilə üç şöbədə çalışır. Hansı anlayışa uyğundur?", ["Rotasiya", "Mentorluq", "Simulyasiya", "Elektron təlim"], 0, "Fərqli rollarda iş təcrübəsi qazanılır."],
+["Təcrübəli rəhbər gənc mütəxəssislə karyera təcrübəsini bölüşür. Hansı anlayışa uyğundur?", ["Rotasiya", "Mentorluq", "Simulyasiya", "Elektron təlim"], 1, "Uzunmüddətli istiqamətləndirmə verilir."],
+["İşçi real müştəriyə təsir etməyən süni çağrı mühitində məşq edir. Hansı anlayışa uyğundur?", ["Rotasiya", "Mentorluq", "Simulyasiya", "Elektron təlim"], 2, "İş şəraiti təhlükəsiz şəkildə modelləşdirilir."],
+["Əməkdaş onlayn platformada videodərsləri öz sürəti ilə keçir. Hansı anlayışa uyğundur?", ["Rotasiya", "Mentorluq", "Simulyasiya", "Elektron təlim"], 3, "Məzmun rəqəmsal kanalla təqdim edilir."],
+["Tələb olunan bacarıqla mövcud bacarıq arasındakı fərq araşdırılır. Hansı anlayışa uyğundur?", ["Ehtiyac təhlili", "Təlimin dizaynı", "Materialların hazırlanması", "Təlimin keçirilməsi"], 0, "İnkişaf ehtiyacı müəyyən edilir."],
+["Təlim məqsədləri və məşqlərin ardıcıllığı planlaşdırılır. Hansı anlayışa uyğundur?", ["Ehtiyac təhlili", "Təlimin dizaynı", "Materialların hazırlanması", "Təlimin keçirilməsi"], 1, "Proqramın quruluşu seçilir."],
+["Təlimçi video çəkir və iş vərəqlərini tərtib edir. Hansı anlayışa uyğundur?", ["Ehtiyac təhlili", "Təlimin dizaynı", "Materialların hazırlanması", "Təlimin keçirilməsi"], 2, "İstifadə ediləcək resurslar yaradılır."],
+["İştirakçılar planlaşdırılmış seminarı təlimçi ilə keçirlər. Hansı anlayışa uyğundur?", ["Ehtiyac təhlili", "Təlimin dizaynı", "Materialların hazırlanması", "Təlimin keçirilməsi"], 3, "Proqram praktikada həyata keçirilir."],
+["İşçi formulu heç vaxt öyrənməyib və tətbiq edə bilmir. Hansı anlayışa uyğundur?", ["Bilik çatışmazlığı", "Texniki maneə", "Qeyri-müəyyən gözlənti", "Vaxt çatışmazlığı"], 0, "Formulun izahı və məşq lazımdır."],
+["Əməkdaş üsulu bilir, proqram isə hər dəfə bağlanır. Hansı anlayışa uyğundur?", ["Bilik çatışmazlığı", "Texniki maneə", "Qeyri-müəyyən gözlənti", "Vaxt çatışmazlığı"], 1, "Nasazlığı aradan qaldırmaq lazımdır."],
+["İki rəhbər eyni sənəd üçün ziddiyyətli nəticələr tələb edir. Hansı anlayışa uyğundur?", ["Bilik çatışmazlığı", "Texniki maneə", "Qeyri-müəyyən gözlənti", "Vaxt çatışmazlığı"], 2, "Tələblər uzlaşdırılmalıdır."],
+["İşin icrası altı saat çəkir, cədvəldə iki saat ayrılıb. Hansı anlayışa uyğundur?", ["Bilik çatışmazlığı", "Texniki maneə", "Qeyri-müəyyən gözlənti", "Vaxt çatışmazlığı"], 3, "Tapşırıq üçün ayrılmış vaxt yetərsizdir."],
+["Bir əməkdaşın inkişaf hədəfləri, tapşırıqları və müddətləri yazılır. Hansı anlayışa uyğundur?", ["Fərdi inkişaf planı", "Bacarıq matrisi", "Təlim təqvimi", "Təlim büdcəsi"], 0, "Plan konkret şəxs üçündür."],
+["Cədvəlin sətirlərində işçilər, sütunlarında bacarıq səviyyələri göstərilir. Hansı anlayışa uyğundur?", ["Fərdi inkişaf planı", "Bacarıq matrisi", "Təlim təqvimi", "Təlim büdcəsi"], 1, "Komandanın bacarıqları müqayisə edilir."],
+["Seminarların tarixləri və saatları vahid siyahıda verilir. Hansı anlayışa uyğundur?", ["Fərdi inkişaf planı", "Bacarıq matrisi", "Təlim təqvimi", "Təlim büdcəsi"], 2, "Tədbirlərin vaxtı əlaqələndirilir."],
+["Təlimçi, məkan və material xərcləri üçün vəsait ayrılır. Hansı anlayışa uyğundur?", ["Fərdi inkişaf planı", "Bacarıq matrisi", "Təlim təqvimi", "Təlim büdcəsi"], 3, "Maliyyə ehtiyacı planlaşdırılır."]
+],
+[
+["Əməkdaşın hər ay aldığı sabit əsas məbləğ göstərilir. Hansı anlayışa uyğundur?", ["Baza maaşı", "Satış komissiyası", "Nəticə bonusu", "Qeyri-pul mükafatı"], 0, "Sabit ödəniş vəzifə üzrə müəyyən edilir."],
+["Satış məbləğinin 3%-i əməkdaşa ödənilir. Hansı anlayışa uyğundur?", ["Baza maaşı", "Satış komissiyası", "Nəticə bonusu", "Qeyri-pul mükafatı"], 1, "Ödəniş birbaşa satış həcminə bağlıdır."],
+["İllik məqsədlər yerinə yetiriləndə birdəfəlik ödəniş verilir. Hansı anlayışa uyğundur?", ["Baza maaşı", "Satış komissiyası", "Nəticə bonusu", "Qeyri-pul mükafatı"], 2, "Mükafat hədəfin icrasına bağlıdır."],
+["Uğurlu işə görə əməkdaşa təşəkkürnamə təqdim edilir. Hansı anlayışa uyğundur?", ["Baza maaşı", "Satış komissiyası", "Nəticə bonusu", "Qeyri-pul mükafatı"], 3, "Töhfə pul ödənişi olmadan tanınır."],
+["Eyni təşkilatda oxşar məsuliyyətlər üzrə ödəniş fərqləri araşdırılır. Hansı anlayışa uyğundur?", ["Daxili ədalət", "Xarici rəqabətlilik", "Vəzifənin qiymətləndirilməsi", "Maaş diapazonu"], 0, "Müqayisə təşkilat daxilindədir."],
+["Şirkət təklif etdiyi maaşı bazardakı analoji işlərlə müqayisə edir. Hansı anlayışa uyğundur?", ["Daxili ədalət", "Xarici rəqabətlilik", "Vəzifənin qiymətləndirilməsi", "Maaş diapazonu"], 1, "Bazar mövqeyi araşdırılır."],
+["Rolun mürəkkəbliyi və qərar məsuliyyəti balla ölçülür. Hansı anlayışa uyğundur?", ["Daxili ədalət", "Xarici rəqabətlilik", "Vəzifənin qiymətləndirilməsi", "Maaş diapazonu"], 2, "Vəzifənin nisbi dəyəri müəyyən edilir."],
+["Bir dərəcə üçün minimum və maksimum əməkhaqqı göstərilir. Hansı anlayışa uyğundur?", ["Daxili ədalət", "Xarici rəqabətlilik", "Vəzifənin qiymətləndirilməsi", "Maaş diapazonu"], 3, "Ödəniş sərhədləri müəyyən edilir."],
+["Maaş 1600, diapazonun orta nöqtəsi 2000 AZN-dir. Maaşın orta nöqtəyə nisbəti nədir?", ["80%", "100%", "120%", "90%"], 0, "1600 ÷ 2000 = 0,8."],
+["Maaş və diapazonun orta nöqtəsi 1800 AZN-dir. Nisbət nədir?", ["80%", "100%", "120%", "90%"], 1, "İki bərabər məbləğin nisbəti 1-dir."],
+["Maaş 2400, orta nöqtə 2000 AZN-dir. Nisbət nədir?", ["80%", "100%", "120%", "90%"], 2, "2400 ÷ 2000 = 1,2."],
+["Maaş 1350, orta nöqtə 1500 AZN-dir. Nisbət nədir?", ["80%", "100%", "120%", "90%"], 3, "1350 ÷ 1500 = 0,9."],
+["1500 AZN maaşın 10%-i qədər artım neçə manatdır?", ["150 AZN", "200 AZN", "250 AZN", "300 AZN"], 0, "1500 × 0,10 = 150."],
+["4000 AZN satışın 5%-i qədər komissiya nə qədərdir?", ["150 AZN", "200 AZN", "250 AZN", "300 AZN"], 1, "4000 × 0,05 = 200."],
+["1000 AZN mükafat dörd nəfərə bərabər bölünür. Hərəsinə nə çatır?", ["150 AZN", "200 AZN", "250 AZN", "300 AZN"], 2, "1000 ÷ 4 = 250."],
+["İllik 3600 AZN əlavə ödənişin aylıq orta məbləği nədir?", ["150 AZN", "200 AZN", "250 AZN", "300 AZN"], 3, "3600 ÷ 12 = 300."],
+["Mükafat yalnız əməkdaşın öz satış hədəfinə bağlıdır. Hansı anlayışa uyğundur?", ["Fərdi təşviq", "Komanda təşviqi", "Mənfəətdə iştirak", "Çevik güzəşt paketi"], 0, "Şəxsi nəticə əsas götürülür."],
+["Bütün layihə üzvlərinin mükafatı ortaq keyfiyyət balından asılıdır. Hansı anlayışa uyğundur?", ["Fərdi təşviq", "Komanda təşviqi", "Mənfəətdə iştirak", "Çevik güzəşt paketi"], 1, "Qrupun nəticəsi birlikdə qiymətləndirilir."],
+["Şirkət illik mənfəətin bir hissəsini işçilər arasında bölür. Hansı anlayışa uyğundur?", ["Fərdi təşviq", "Komanda təşviqi", "Mənfəətdə iştirak", "Çevik güzəşt paketi"], 2, "Bölgü müəssisənin mənfəətinə bağlıdır."],
+["İşçi verilmiş limit daxilində nəqliyyat və ya idman dəstəyi seçir. Hansı anlayışa uyğundur?", ["Fərdi təşviq", "Komanda təşviqi", "Mənfəətdə iştirak", "Çevik güzəşt paketi"], 3, "Faydaların tərkibini işçi seçir."]
+],
+[
+["Yeni filial üçün gələn il lazım olacaq işçi sayı hesablanır. Hansı anlayışa uyğundur?", ["Tələbin proqnozu", "Daxili təklifin təhlili", "Kadr boşluğu", "Fəaliyyət planı"], 0, "Gələcək ehtiyac ölçülür."],
+["Mövcud işçilərdən neçəsinin yeni rola keçə biləcəyi araşdırılır. Hansı anlayışa uyğundur?", ["Tələbin proqnozu", "Daxili təklifin təhlili", "Kadr boşluğu", "Fəaliyyət planı"], 1, "Daxili kadr imkanları qiymətləndirilir."],
+["Tələb olunan 12 və əlçatan 9 mütəxəssis arasındakı fərq göstərilir. Hansı anlayışa uyğundur?", ["Tələbin proqnozu", "Daxili təklifin təhlili", "Kadr boşluğu", "Fəaliyyət planı"], 2, "Çatışmayan ehtiyat üç nəfərdir."],
+["İki nəfərin təlimə göndərilməsi və bir nəfərin işə qəbulu üçün tarixlər seçilir. Hansı anlayışa uyğundur?", ["Tələbin proqnozu", "Daxili təklifin təhlili", "Kadr boşluğu", "Fəaliyyət planı"], 3, "Boşluğu bağlamaq üçün tədbirlər müəyyənləşdirilir."],
+["Tam həftə 40 saatdır. İki nəfər hərəsi 20 saat işləyir. Cəmi nə qədərdir?", ["1 tam ştat ekvivalenti", "1,5 tam ştat ekvivalenti", "2 tam ştat ekvivalenti", "2,5 tam ştat ekvivalenti"], 0, "40 ÷ 40 = 1."],
+["Tam iş həftəsi 40 saatdır. Üç nəfər hərəsi 20 saat işləyir. Cəmi nə qədərdir?", ["1 tam ştat ekvivalenti", "1,5 tam ştat ekvivalenti", "2 tam ştat ekvivalenti", "2,5 tam ştat ekvivalenti"], 1, "60 ÷ 40 = 1,5."],
+["Aylıq yük 240, bir ştatın məhsuldar vaxtı 120 saatdır. Ehtiyac nədir?", ["1 tam ştat ekvivalenti", "1,5 tam ştat ekvivalenti", "2 tam ştat ekvivalenti", "2,5 tam ştat ekvivalenti"], 2, "240 ÷ 120 = 2."],
+["Aylıq yük 350, bir ştatın məhsuldar vaxtı 140 saatdır. Ehtiyac nədir?", ["1 tam ştat ekvivalenti", "1,5 tam ştat ekvivalenti", "2 tam ştat ekvivalenti", "2,5 tam ştat ekvivalenti"], 3, "350 ÷ 140 = 2,5."],
+["Son beş ilin işçi sayı dinamikası gələcək dövrə tətbiq edilir. Hansı anlayışa uyğundur?", ["Trend təhlili", "Nisbət üsulu", "Ssenari planlaşdırması", "Ekspert rəyi"], 0, "Tarixi istiqamət əsas götürülür."],
+["Hər 50 müştəriyə bir məsləhətçi nəzərdə tutulur. Hansı anlayışa uyğundur?", ["Trend təhlili", "Nisbət üsulu", "Ssenari planlaşdırması", "Ekspert rəyi"], 1, "İş həcmi ilə işçi sayı arasında əmsal qurulur."],
+["Tələbin azalması, sabit qalması və artması üçün ayrı planlar hazırlanır. Hansı anlayışa uyğundur?", ["Trend təhlili", "Nisbət üsulu", "Ssenari planlaşdırması", "Ekspert rəyi"], 2, "Alternativ gələcək vəziyyətlər araşdırılır."],
+["Yeni sahədə məlumat azdır və təcrübəli mütəxəssislərin mülahizələri toplanır. Hansı anlayışa uyğundur?", ["Trend təhlili", "Nisbət üsulu", "Ssenari planlaşdırması", "Ekspert rəyi"], 3, "Peşəkar mühakiməyə əsaslanılır."],
+["Kritik rəhbər rolu üçün namizədlər iki il ərzində inkişaf etdirilir. Hansı anlayışa uyğundur?", ["Varislik planı", "Vəzifə təsviri", "Təşkilati struktur", "Əvəzləmə cədvəli"], 0, "Gələcək rəhbərlik üçün hazırlıq aparılır."],
+["Bir rolun məqsədi, tapşırıqları və məsuliyyətləri yazılır. Hansı anlayışa uyğundur?", ["Varislik planı", "Vəzifə təsviri", "Təşkilati struktur", "Əvəzləmə cədvəli"], 1, "Vəzifənin məzmunu təsvir edilir."],
+["Şöbələr və onların kimə tabe olduğu sxemdə göstərilir. Hansı anlayışa uyğundur?", ["Varislik planı", "Vəzifə təsviri", "Təşkilati struktur", "Əvəzləmə cədvəli"], 2, "Hesabat əlaqələri göstərilir."],
+["Məzuniyyətdə olan əməkdaşın işini həmin həftə kimin görəcəyi yazılır. Hansı anlayışa uyğundur?", ["Varislik planı", "Vəzifə təsviri", "Təşkilati struktur", "Əvəzləmə cədvəli"], 3, "Müvəqqəti əvəzetmə təşkil olunur."],
+["240 sadə müraciətin hərəsi 15 dəqiqə çəkir. Ümumi yük nədir?", ["60 saat", "90 saat", "120 saat", "150 saat"], 0, "240 × 15 ÷ 60 = 60."],
+["120 sorğunun hərəsi 45 dəqiqə çəkir. Ümumi yük nədir?", ["60 saat", "90 saat", "120 saat", "150 saat"], 1, "120 × 45 ÷ 60 = 90."],
+["160 saatın 25%-i iclaslara gedir. Digər işlərə nə qalır?", ["60 saat", "90 saat", "120 saat", "150 saat"], 2, "160 × 0,75 = 120."],
+["300 sənədin hərəsinə yarım saat sərf edilir. Yük nədir?", ["60 saat", "90 saat", "120 saat", "150 saat"], 3, "300 × 0,5 = 150."]
+],
+[
+["“İş şəraitimdən və əməkhaqqımdan razıyam.” Hansı anlayışa uyğundur?", ["İş məmnuniyyəti", "İşə bağlılıq", "Təşkilata aidiyyət", "Ayrılmaq niyyəti"], 0, "Mövcud şərtlərin necə dəyərləndirildiyi ifadə edilir."],
+["“Tapşırıqlarımı həvəslə görür və işimə dərindən diqqət ayırıram.” Hansı anlayışa uyğundur?", ["İş məmnuniyyəti", "İşə bağlılıq", "Təşkilata aidiyyət", "Ayrılmaq niyyəti"], 1, "Enerji və işə həvəslə qoşulma vurğulanır."],
+["“Özümü burada komandanın bir hissəsi kimi hiss edirəm.” Hansı anlayışa uyğundur?", ["İş məmnuniyyəti", "İşə bağlılıq", "Təşkilata aidiyyət", "Ayrılmaq niyyəti"], 2, "Qəbul olunma və qrupa mənsubiyyət ifadə edilir."],
+["“Yaxın altı ayda başqa iş axtarmağı planlaşdırıram.” Hansı anlayışa uyğundur?", ["İş məmnuniyyəti", "İşə bağlılıq", "Təşkilata aidiyyət", "Ayrılmaq niyyəti"], 3, "Gələcəkdə təşkilatı tərk etmək istəyi bildirilir."],
+["Hər iki həftədən bir kollektivə eyni üç sual göndərilir. Hansı anlayışa uyğundur?", ["Qısa nəbz sorğusu", "Çıxış müsahibəsi", "Qalma müsahibəsi", "Fokus qrupu"], 0, "Qısa və təkrarlanan sorğu dəyişiklikləri izləyir."],
+["İşdən gedən əməkdaşla ayrılma səbəbləri müzakirə olunur. Hansı anlayışa uyğundur?", ["Qısa nəbz sorğusu", "Çıxış müsahibəsi", "Qalma müsahibəsi", "Fokus qrupu"], 1, "Məlumat ayrılma zamanı toplanır."],
+["İşini davam etdirən əməkdaşla onu təşkilatda saxlayan amillər barədə fərdi söhbət aparılır. Hansı anlayışa uyğundur?", ["Qısa nəbz sorğusu", "Çıxış müsahibəsi", "Qalma müsahibəsi", "Fokus qrupu"], 2, "Məqsəd qalma səbəblərini anlamaqdır."],
+["Moderator altı əməkdaşla eyni mövzunu birgə müzakirə edir. Hansı anlayışa uyğundur?", ["Qısa nəbz sorğusu", "Çıxış müsahibəsi", "Qalma müsahibəsi", "Fokus qrupu"], 3, "Kiçik qrupun qarşılıqlı müzakirəsi aparılır."],
+["Əməkdaş işi hansı üsulla görəcəyini özü seçməkdən həvəslənir. Hansı anlayışa uyğundur?", ["Muxtariyyət", "Səriştə hissi", "Əlaqəlilik", "Xarici maddi stimul"], 0, "Qərar azadlığı motivasiya yaradır."],
+["Əvvəl çətin görünən işi bacardığını görmək əməkdaşı həvəsləndirir. Hansı anlayışa uyğundur?", ["Muxtariyyət", "Səriştə hissi", "Əlaqəlilik", "Xarici maddi stimul"], 1, "Bacarığın artdığını hiss etmək ön plandadır."],
+["Əməkdaşı həmkarları ilə yaxın münasibət və qarşılıqlı dəstək ruhlandırır. Hansı anlayışa uyğundur?", ["Muxtariyyət", "Səriştə hissi", "Əlaqəlilik", "Xarici maddi stimul"], 2, "Sosial bağlar motivasiya mənbəyidir."],
+["Əməkdaş əlavə ödəniş almaq üçün müsabiqəyə qatılır. Hansı anlayışa uyğundur?", ["Muxtariyyət", "Səriştə hissi", "Əlaqəlilik", "Xarici maddi stimul"], 3, "Davranışı maddi mükafat təşviq edir."],
+["İcraçıya öz işini planlaşdırmaq və keyfiyyət qərarı vermək səlahiyyəti də verilir. Hansı anlayışa uyğundur?", ["İşin zənginləşdirilməsi", "İşin genişləndirilməsi", "İş rotasiyası", "İşin sadələşdirilməsi"], 0, "Qərar məsuliyyəti dərinləşir."],
+["Vəzifəyə eyni məsuliyyət səviyyəsində iki əlavə tapşırıq daxil edilir. Hansı anlayışa uyğundur?", ["İşin zənginləşdirilməsi", "İşin genişləndirilməsi", "İş rotasiyası", "İşin sadələşdirilməsi"], 1, "Üfüqi tapşırıq çeşidi artır."],
+["Əməkdaş hər rüb fərqli iş funksiyasına keçir. Hansı anlayışa uyğundur?", ["İşin zənginləşdirilməsi", "İşin genişləndirilməsi", "İş rotasiyası", "İşin sadələşdirilməsi"], 2, "İş rolları növbəli dəyişir."],
+["Təkrarlanan prosesdə artıq addımlar çıxarılır və iş daha asan hala gətirilir. Hansı anlayışa uyğundur?", ["İşin zənginləşdirilməsi", "İşin genişləndirilməsi", "İş rotasiyası", "İşin sadələşdirilməsi"], 3, "Mürəkkəblik azaldılır."],
+["Sorğuya cavab verənlərin sayı dəvət olunanlara bölünür. Hansı anlayışa uyğundur?", ["İştirak səviyyəsi", "Müsbət cavab payı", "Cavabların yayılması", "Tədbirlərin icra faizi"], 0, "Əhatə və iştirak ölçülür."],
+["4 və 5 bal verənlərin sayı bütün etibarlı cavablara bölünür. Hansı anlayışa uyğundur?", ["İştirak səviyyəsi", "Müsbət cavab payı", "Cavabların yayılması", "Tədbirlərin icra faizi"], 1, "Şkalada yüksək qiymətlərin payı hesablanır."],
+["Eyni orta bala malik iki qrupun standart kənarlaşması müqayisə edilir. Hansı anlayışa uyğundur?", ["İştirak səviyyəsi", "Müsbət cavab payı", "Cavabların yayılması", "Tədbirlərin icra faizi"], 2, "Standart kənarlaşma qiymətlərin səpələnməsini göstərir."],
+["Sorğudan sonra tamamlanan işlərin sayı planlaşdırılan tədbirlərin sayına bölünür. Hansı anlayışa uyğundur?", ["İştirak səviyyəsi", "Müsbət cavab payı", "Cavabların yayılması", "Tədbirlərin icra faizi"], 3, "Rəydən sonra görülən işlər izlənir."]
+],
+[
+["Komissiya üzvünün yaxın qohumu vakansiyaya müraciət edib. Hansı anlayışa uyğundur?", ["Maraqların toqquşması", "Məxfilik riski", "Məlumatın təhrif edilməsi", "Qərəzli seçim"], 0, "Şəxsi maraq qərarın obyektivliyinə təsir edə bilər."],
+["Fərdi maaş siyahısı səhvən bütün şöbəyə göndərilib. Hansı anlayışa uyğundur?", ["Maraqların toqquşması", "Məxfilik riski", "Məlumatın təhrif edilməsi", "Qərəzli seçim"], 1, "Fərdi məlumatı səlahiyyəti olmayan şəxslər görə bilər."],
+["Hesabatı yaxşı göstərmək üçün faktiki ayrılma sayı azaldılıb. Hansı anlayışa uyğundur?", ["Maraqların toqquşması", "Məxfilik riski", "Məlumatın təhrif edilməsi", "Qərəzli seçim"], 2, "Göstərici bilərəkdən dəyişdirilib."],
+["Müsahibəçi vəzifəyə aidiyyəti olmayan şəxsi zövqə əsasən namizədə bal verir. Hansı anlayışa uyğundur?", ["Maraqların toqquşması", "Məxfilik riski", "Məlumatın təhrif edilməsi", "Qərəzli seçim"], 3, "Qərar iş meyarlarından kənara çıxır."],
+["Təlim qeydiyyatından ehtiyac olmayan şəxsi məlumat xanaları çıxarılır. Hansı anlayışa uyğundur?", ["Məlumatın minimuma endirilməsi", "Məqsədin məhdudlaşdırılması", "Saxlama müddətinin idarəsi", "Girişin məhdudlaşdırılması"], 0, "Yalnız zəruri məlumat toplanır."],
+["Sorğu cavablarından yalnız əvvəlcədən bildirilmiş araşdırmada istifadə edilir. Hansı anlayışa uyğundur?", ["Məlumatın minimuma endirilməsi", "Məqsədin məhdudlaşdırılması", "Saxlama müddətinin idarəsi", "Girişin məhdudlaşdırılması"], 1, "İstifadə məqsədi müəyyən çərçivədə saxlanılır."],
+["Sənədlərin nə vaxt nəzərdən keçiriləcəyi və silinəcəyi cədvəldə göstərilir. Hansı anlayışa uyğundur?", ["Məlumatın minimuma endirilməsi", "Məqsədin məhdudlaşdırılması", "Saxlama müddətinin idarəsi", "Girişin məhdudlaşdırılması"], 2, "Məlumatın saxlanma dövrü idarə olunur."],
+["Komanda rəhbəri sistemdə yalnız öz bölməsinin fərdi nəticələrini görə bilir. Hansı anlayışa uyğundur?", ["Məlumatın minimuma endirilməsi", "Məqsədin məhdudlaşdırılması", "Saxlama müddətinin idarəsi", "Girişin məhdudlaşdırılması"], 3, "Səlahiyyət rola uyğun verilir."],
+["İşə başlama tarixi tələb olunur, amma bəzi xanalarda məlumat yoxdur. Hansı anlayışa uyğundur?", ["Tamlıq", "Dəqiqlik", "Unikallıq", "Ardıcıllıq"], 0, "Zəruri dəyərlər çatışmır."],
+["Sistemdəki tarix ilkin sənəddəki həqiqi tarixdən fərqlənir. Hansı anlayışa uyğundur?", ["Tamlıq", "Dəqiqlik", "Unikallıq", "Ardıcıllıq"], 1, "Qeyd faktla uyğun gəlmir."],
+["Bir əməkdaş eyni reyestrə səhvən iki dəfə daxil edilib. Hansı anlayışa uyğundur?", ["Tamlıq", "Dəqiqlik", "Unikallıq", "Ardıcıllıq"], 2, "Təkrarlanan qeyd yaranıb."],
+["İki sistem eyni şöbəni razılaşdırılmamış fərqli kodlarla göstərir. Hansı anlayışa uyğundur?", ["Tamlıq", "Dəqiqlik", "Unikallıq", "Ardıcıllıq"], 3, "Sistemlər arasında vahid kodlaşdırma pozulub."],
+["Fərdi cavablar əvəzinə şöbə üzrə ümumi say təqdim olunur. Hansı anlayışa uyğundur?", ["Aqreqasiya", "Psevdonimləşdirmə", "Maskalama", "Dəyişiklik jurnalı"], 0, "Məlumat qrup səviyyəsində birləşdirilir."],
+["Adlar kodlarla əvəz edilir, uyğunluq açarı ayrıca saxlanılır. Hansı anlayışa uyğundur?", ["Aqreqasiya", "Psevdonimləşdirmə", "Maskalama", "Dəyişiklik jurnalı"], 1, "Açarla şəxsi yenidən müəyyən etmək mümkündür."],
+["Ekranda telefon nömrəsinin yalnız son iki rəqəmi görünür. Hansı anlayışa uyğundur?", ["Aqreqasiya", "Psevdonimləşdirmə", "Maskalama", "Dəyişiklik jurnalı"], 2, "Dəyərin bir hissəsi gizlədilir."],
+["Sistem qeydi kimin nə vaxt yenilədiyini saxlayır. Hansı anlayışa uyğundur?", ["Aqreqasiya", "Psevdonimləşdirmə", "Maskalama", "Dəyişiklik jurnalı"], 3, "Əməliyyatların tarixçəsi izlənir."],
+["Namizədə avtomatik qiymətləndirmənin hansı mərhələdə istifadə edildiyi izah olunur. Hansı anlayışa uyğundur?", ["Şəffaflıq", "İnsan nəzarəti", "Ədalətlilik yoxlaması", "Düzəliş imkanı"], 0, "Proses barədə məlumat verilir."],
+["Mütəxəssis sistemin tövsiyəsini araşdırır və əsas olduqda dəyişir. Hansı anlayışa uyğundur?", ["Şəffaflıq", "İnsan nəzarəti", "Ədalətlilik yoxlaması", "Düzəliş imkanı"], 1, "Yekun qərara real insan müdaxiləsi mümkündür."],
+["Eyni ixtisas səviyyəsinə malik qruplar üzrə nəticə fərqləri araşdırılır. Hansı anlayışa uyğundur?", ["Şəffaflıq", "İnsan nəzarəti", "Ədalətlilik yoxlaması", "Düzəliş imkanı"], 2, "Mümkün sistematik qeyri-bərabərlik yoxlanır."],
+["Əməkdaş profildəki səhv təcrübə məlumatını yeniləmək üçün müraciət edə bilir. Hansı anlayışa uyğundur?", ["Şəffaflıq", "İnsan nəzarəti", "Ədalətlilik yoxlaması", "Düzəliş imkanı"], 3, "Səhvin aradan qaldırılması üçün mexanizm var."]
+]];
+const select=el('topic');
+select.replaceChildren(...topics.map((name,i)=>new Option(name+' · '+tests[i].length+' sual',String(i))));
+const summary=document.createElement('p');
+summary.textContent=topics.length+' mövzu · Cəmi '+tests.flat().length+' sual';
+select.closest('label').before(summary);
+function shuffled(list){
+ const result=[...list];
+ for(let i=result.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [result[i],result[j]]=[result[j],result[i]];
+ }
+ return result;
+}
+let index,score,list,missed;
 const area=el('question');
 function add(type,text,cls=''){
  const item=document.createElement(type);item.textContent=text;item.className=cls;area.append(item);return item;
 }
 function render(){
- const list=tests[el('topic').selectedIndex];
+
  area.replaceChildren();
  if(index===list.length){
-  add('h3','Nəticə · '+score+' / '+list.length+' ('+score/list.length*100+'%)');
+  add('h3','Nəticə · '+score+' / '+list.length+' ('+Math.round(score/list.length*100)+'%)');
+  if(missed.length){
+   add('button','Səhv cavabları təkrarla ('+missed.length+')').onclick=()=>begin(missed);
+  }
   add('button','Yenidən başla','primary').onclick=start;return;
  }
  const [q,options,key,why]=list[index];
@@ -83,13 +307,21 @@ function render(){
    const buttons=area.querySelectorAll('button');
    buttons.forEach(b=>b.disabled=true);
    buttons[key].classList.add('right');
-   if(i===key)score++;else e.currentTarget.classList.add('wrong');
+   if(i===key)score++;else {missed.push(list[index]);e.currentTarget.classList.add('wrong');}
    add('p',(i===key?'Doğrudur. ':'Düzgün cavab — '+options[key]+'. ')+why);
    add('button',index===list.length-1?'Nəticəni göstər':'Növbəti sual →','primary').onclick=()=>{index++;render()};
   };
  });
 }
-function start(){index=score=0;render()}
+function begin(items){
+ index=score=0;missed=[];
+ list=shuffled(items).map(([q,options,key,why])=>{
+  const answers=shuffled(options);
+  return [q,answers,answers.indexOf(options[key]),why];
+ });
+ render();
+}
+function start(){begin(tests[select.selectedIndex])}
 el('topic').onchange=start;start();
 
 }

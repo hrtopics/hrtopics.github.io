@@ -1,4 +1,5 @@
 const el=id=>document.getElementById(id);
+if(el("articles")){
 const cards=[...document.querySelectorAll('#articles .card,#posts details')];
 const normalize=s=>s.toLocaleLowerCase('az').replace(/[ıi]/g,'i').replace(/ə/g,'e').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ö/g,'o');
 const tag=c=>c.querySelector('small').textContent.trim();
@@ -8,6 +9,9 @@ function filter(){
   el('empty').hidden=cards.some(c=>!c.hidden);
 }
 el('search').oninput=el('category').onchange=filter;
+
+}
+if(el("calc")){
 const measures=[
  ['İşçi dövriyyəsi','Ayrılan işçi sayı','Orta işçi sayı',18,120,'%','Ayrılanlar ÷ orta işçi sayı × 100','Eyni dövrü seçin. Orta say üçün dövrün əvvəlindəki və sonundakı sayların ədədi ortasını götürə bilərsiniz.'],
  ['İşə çıxmama səviyyəsi','Planlaşdırılmamış itki (saat)','Planlaşdırılmış iş saatları',48,1600,'%','İtirilmiş saatlar ÷ planlaşdırılmış saatlar × 100','Planlı məzuniyyəti itirilmiş saatlara daxil etməyin.'],
@@ -42,6 +46,9 @@ function setup(){
 metric.onchange=setup;el('example').onclick=sample;
 el('clear').onclick=()=>{el('a').value=el('b').value='';calculate();el('a').focus()};
 el('fields').oninput=calculate;setup();
+
+}
+if(el("quiz")){
 const tests=[
  [
  ['Orta işçi sayı 200-dür. 12 nəfər ayrılıb. Dövriyyə neçə faizdir?',['12%','6%','16%'],1,'12 ÷ 200 × 100 = 6%.'],
@@ -84,3 +91,5 @@ function render(){
 }
 function start(){index=score=0;render()}
 el('topic').onchange=start;start();
+
+}

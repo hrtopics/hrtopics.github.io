@@ -259,3 +259,16 @@ label input,label select{margin-top:8px;font-weight:400}
 .sheets img:nth-child(3){transform:rotate(6deg)}
 .album h3{font-size:clamp(24px,3vw,38px);overflow-wrap:anywhere}
 @media(max-width:700px){.album{display:block;padding:22px}.sheets{width:100%;margin-bottom:24px}footer{gap:14px}}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:18px;padding:18px 0 54px}
+.tile{background:white;padding:26px 20px;border:1px solid #ddd;border-radius:18px;font-size:15px;font-weight:400}
+.tile span{display:block;font-size:23px;font-weight:700;margin-bottom:12px}
+.tile:before{content:"";display:block;width:42px;height:7px;border-radius:8px;background:#304ee2;margin-bottom:22px}
+.tile:nth-child(4n+2):before{background:#ff754e}
+.tile:nth-child(4n+3):before{background:#ffcc51}
+.tile:nth-child(4n):before{background:#67c9b6}
+.tile:hover{border-color:#304ee2}
+.home{display:inline-block;margin:30px 0 0}
+.home,nav [aria-current]{color:#304ee2}
+h1.pageTitle{margin:0 0 32px;font-size:clamp(32px,5vw,56px)}
+main:has(.home){min-height:65vh}
+main .home+section{border:0}

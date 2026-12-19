@@ -12,4 +12,4 @@
 let i=0;const pages=document.querySelectorAll('.result div'),prev=document.querySelector('#prev'),next=document.querySelector('#next');
 function go(n){pages[i].hidden=true;i=n;pages[i].hidden=false;prev.disabled=i===0;next.textContent=i===3?'Yenidən başla':'İrəli →'}
 prev.onclick=()=>go(i-1);next.onclick=()=>go((i+1)%4);
-</script><script defer src="/extra.js?v=3"></script></html>
+</script><script defer src="/extra.js?v=3"></script><script defer src="/share.js?v=1"></script></html>

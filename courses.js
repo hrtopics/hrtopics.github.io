@@ -241,7 +241,7 @@ function render(){
  if(!selected)overview();
  else{
   const m=selected[3][unit];
-  document.title=(m?m.title:selected[1])+' | HR Topics';
+  document.title=(m?m.title:selected[1])+' | HR Points';
   if(m)lesson(selected,m);else program(selected);
  }
  add('p','Tamamlanmış modullar bu brauzerdə saxlanılır. Sayt məlumatları silinsə, irəliləyiş də silinəcək. Ortaq cihazda yeni iştirakçı başlamazdan əvvəl proqram səhifəsində nəticələri sıfırlayın.',root,'fine');

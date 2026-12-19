@@ -278,7 +278,7 @@ function offerCertificate(topic,points,total,parent=el("question"),courseEN=""){
  form.innerHTML=`<h3>Təbriklər! ${courseEN?'Dörd modulu uğurla tamamladınız.':'Testi uğurla tamamladınız.'}</h3>
  <label>Ad və soyad<input required maxlength="72" autocomplete="off" placeholder="Məsələn, Aysel Əliyeva"></label>
  <label>Dil<select><option>Azərbaycan dili</option><option>English</option></select></label> <button class="primary">Sertifikatı PDF kimi yüklə ↓</button>
- <p style="font-size:14px">Adınız yalnız bu cihazda işlənir. Bu sənəd ${courseEN?'təlim üzrə dörd modul testinin':'HR Topics özünüqiymətləndirmə testinin'} nəticəsini göstərir. Şəxsiyyət və nəticə müstəqil təsdiqlənmir.</p>`;
+ <p style="font-size:14px">Adınız yalnız bu cihazda işlənir. Bu sənəd ${courseEN?'təlim üzrə dörd modul testinin':'HR Points özünüqiymətləndirmə testinin'} nəticəsini göstərir. Şəxsiyyət və nəticə müstəqil təsdiqlənmir.</p>`;
  const input=form.querySelector('input');
  input.oninput=()=>input.setCustomValidity('');
  form.onsubmit=e=>{
@@ -307,13 +307,13 @@ function offerCertificate(topic,points,total,parent=el("question"),courseEN=""){
   c.strokeStyle='#c8a34f';c.lineWidth=1.5;c.strokeRect(36,36,1119,770);
   box(36,36,144,18,blue);box(180,36,74,18,gold);
   box(937,788,74,18,gold);box(1011,788,144,18,blue);
-  box(508,75,65,50,blue);text('HR',540,111,30,'white');text('Topics',634,111,31);
+  box(508,75,65,50,blue);text('HR',540,111,30,'white');text('Points',634,111,31);
   text(courseEN?(en?'CERTIFICATE OF COMPLETION':'TƏLİM SERTİFİKATI'):(en?'CERTIFICATE OF ACHIEVEMENT':'UĞUR SERTİFİKATI'),595,225,62);
   text(courseEN?(en?'4 MODULES  •  20 QUESTIONS':'4 MODUL  •  20 SUAL'):(en?'ONLINE  •  SELF-ASSESSMENT':'ONLAYN  •  ÖZÜNÜQİYMƏTLƏNDİRMƏ'),595,275,17,blue);
   text(name,595,382,62,navy,982,'bold Georgia');
   box(290,409,610,2,'#c8a34f');
   text('“'+title+'”',595,484,36,blue);
-  text(courseEN?(en?'Completed all four modules and passed each module assessment.':'təliminin dörd modulunu tamamlayıb və bütün modul testlərini keçib.') : en?'Successfully completed the HR Topics self-assessment shown above.':'mövzusu üzrə HR Topics testini uğurla tamamlayıb.',595,536,27,navy,990,'normal Arial');
+  text(courseEN?(en?'Completed all four modules and passed each module assessment.':'təliminin dörd modulunu tamamlayıb və bütün modul testlərini keçib.') : en?'Successfully completed the HR Points self-assessment shown above.':'mövzusu üzrə HR Points testini uğurla tamamlayıb.',595,536,27,navy,990,'normal Arial');
   disc(595,658,78,gold);disc(595,658,71,navy);
   text(Math.round(points/total*100)+'%',595,660,36,'white');
   text(points+' / '+total,595,692,19,gold);
@@ -331,7 +331,7 @@ function offerCertificate(topic,points,total,parent=el("question"),courseEN=""){
   text(en?'Self-assessment only. Participant identity has not been verified.':'Sənəd onlayn test nəticəsinə əsaslanır. İştirakçının şəxsiyyəti yoxlanılmayıb.',595,776,15,navy,950,'normal Arial');
   const link=document.createElement('a');
   link.href=URL.createObjectURL(pdfFromCanvas(canvas));
-  link.download='HR-Topics-'+topic.replaceAll(' ','-')+'.pdf';
+  link.download='HR-Points-'+topic.replaceAll(' ','-')+'.pdf';
   form.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000);
  };
 }

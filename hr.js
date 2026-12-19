@@ -383,7 +383,7 @@ tests.push([
  ["Təlim portalında yeni təlimat yerləşdirilib. Əvvəlki ay 200 qeydiyyat cəhdinə 30 yardım müraciəti, sonrakı ay 400 cəhdə 40 müraciət düşüb. Hər 100 cəhdə düşən müraciət sayı necə dəyişib?",["10-dan 15-ə yüksəlib","15-dən 10-a enib","30-dan 40-a yüksəlib","Hər iki ay 10 olub"],1,"30 ÷ 200 × 100 = 15, 40 ÷ 400 × 100 = 10. Cəhd başına müraciət azalıb. Bu müqayisə azalmanın səbəbini təkbaşına sübut etmir."],
  ["HR komandası orta bağlanma müddətini azaldıb, amma əməkdaşlar problemin həll olunmadığını yazırlar. Müraciətlərin vaxtından əvvəl bağlanıb-bağlanmadığını necə yoxlamaq olar?",["Ən sürətli mütəxəssisin nəticəsini hamıya hədəf qoymaq","Yalnız gündə bağlanan müraciətləri saymaq","Bağlanmış işlərdən təsadüfi nümunə seçib həlli əməkdaşlarla dəqiqləşdirmək və təkrar müraciətləri yoxlamaq","Avtomatik cavabların göndərilmə vaxtını müqayisə etmək"],2,"Əməkdaşın təsdiqi və eyni problemlə bağlı təkrar əlaqə həllin keyfiyyətini yoxlamağa kömək edir. Bağlanma sürəti bunu ayrıca göstərmir."]
 ]);
-select.replaceChildren(...topics.map((name,i)=>new Option(name+' · '+tests[i].length+(tests[i].length>20?' sualdan 20-si':' sual'),String(i))));
+select.replaceChildren(...topics.map((name,i)=>new Option((name==='HR müraciətlərinin idarə edilməsi'?'HR müraciətləri':name)+' · '+tests[i].length+(tests[i].length>20?' sualdan 20-si':' sual'),String(i))));
 const summary=document.createElement('p');
 summary.textContent=topics.length+' mövzu · Cəmi '+tests.flat().length+' sual · Əsas testlərdə təsadüfi 20 sual, qısa testdə 10 sual';
 select.closest('label').before(summary);

@@ -407,6 +407,7 @@ function render(){
 
  area.replaceChildren();
  if(index===list.length){
+  if(fullTest)window.hpSave?.(topics[select.selectedIndex],score,list.length);
   add('h3','Nəticə · '+score+' / '+list.length+' ('+Math.round(score/list.length*100)+'%)');
   if(fullTest&&score>=Math.ceil(list.length*threshold))offerCertificate(topics[select.selectedIndex],score,list.length);
   else add('p',fullTest?'Sertifikat almaq üçün tam testi yenidən işləyə bilərsiniz.':'Bu, məşq nəticəsidir. Sertifikat üçün tam testi tamamlayın.');

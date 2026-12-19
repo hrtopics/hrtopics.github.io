@@ -1,0 +1,45 @@
+{
+  "name": "HR Points",
+  "short_name": "HR Points",
+  "lang": "az",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/app.html",
+  "display": "standalone",
+  "background_color": "#faf8f2",
+  "theme_color": "#304ee2",
+  "icons": [
+    {
+      "src": "/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/app-mask.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Testlər",
+      "url": "/testler.html"
+    },
+    {
+      "name": "Təlimlər",
+      "url": "/telimler.html"
+    },
+    {
+      "name": "Kalkulyatorlar",
+      "url": "/kalkulyatorlar.html"
+    }
+  ]
+}

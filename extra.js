@@ -182,6 +182,7 @@ function finish(){
  const scores=topics.map(()=>0);
  set.forEach(([q,o,k,w,t],i)=>{if(answers[i]===k)scores[t]++});
  const sum=scores.reduce((a,b)=>a+b);
+ window.hpSave?.('Sınaq imtahanı',sum,50);
  node('h2',sum+' / 50 · '+sum*2+'%',area);
  node('p','Hər istiqamət üzrə 5 sual. Aşağı nəticəli mövzular üçün tövsiyə olunan oxu materiallarını açın.',area);
  const slugs=['ilk-90-gun','liderlik-uslublari-ve-onlarin-effektiv-oldugu-ve-olmadigi-situasiyalar','musahibe-meyarlari','ilk-30-gun','geribildirim','telimin-neticesi','is-yuku','is-yuku','isci-sorgusu','bilik-oturulmesi'];

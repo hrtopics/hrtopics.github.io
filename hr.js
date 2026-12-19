@@ -290,7 +290,7 @@ function offerCertificate(topic,points,total,parent=el("question"),courseEN=""){
   const en=form.querySelector('select').selectedIndex===1;
   const id='HR-'+crypto.randomUUID().slice(0,18).toUpperCase();
   const url='https://hrtopics.github.io/yoxla.html#'+id;
-  const title=en?courseEN||['HR Analytics','Leadership and Management','Recruitment and Selection','Onboarding','Performance Management','Learning and Development','Compensation and Rewards','Workforce Planning','Employee Engagement and Motivation','HR Ethics and Data Management'][topics.indexOf(topic)]||topic:topic;
+  const title=en?courseEN||['HR Analytics','Leadership and Management','Recruitment and Selection','Onboarding','Performance Management','Learning and Development','Compensation and Rewards','Workforce Planning','Employee Engagement and Motivation','HR Ethics and Data Management','HR Request Management'][topics.indexOf(topic)]||topic:topic;
   const canvas=document.createElement('canvas');
   canvas.width=2382;canvas.height=1684;
   const c=canvas.getContext('2d');
@@ -370,9 +370,22 @@ function sample(bank,n){
 window.hrBank={tests,topics,shuffled,offerCertificate,sample};
 if(el('quiz')){
 const select=el('topic');
-select.replaceChildren(...topics.map((name,i)=>new Option(name+' · '+tests[i].length+' sualdan 20-si',String(i))));
+topics.push('HR müraciətlərinin idarə edilməsi');
+tests.push([
+ ["Həftənin əvvəlində HR komandasının 14 açıq müraciəti var idi. Həftə ərzində 38 yeni müraciət daxil oldu, 41 müraciət bağlandı. Heç biri yenidən açılmadı. Həftənin sonunda neçə müraciət açıq qaldı?",["3","11","17","52"],1,"Əvvəlki qalığa yeni müraciətləri əlavə edib bağlananları çıxırıq. 14 + 38 − 41 = 11."],
+ ["Yeni əməkdaş eyni giriş problemi barədə həm e-poçtla, həm də portalda yazıb. Komanda unikal problemlərin sayını ölçür. Bu iki qeydi necə işləmək lazımdır?",["Hər kanalda ayrıca həll prosesi başlatmaq","Yalnız son mesajı saxlayıb əvvəlkini silmək","Qeydləri əlaqələndirib problemi bir dəfə saymaq və hər iki mesajı saxlamaq","Hər iki qeydi həll olunmuş kimi bağlamaq"],2,"İki mesaj bir problemə aiddir. Əlaqələndirilmiş qeydlər yazışma tarixçəsini qoruyur və problemi iki dəfə saymağın qarşısını alır."],
+ ["HR komandası ilk fərdi cavab üçün iki saatlıq hədəf qoyub. Müraciət saat 09:10-da daxil olub, avtomatik bildiriş 09:11-də, mütəxəssisin ilk fərdi cavabı 10:45-də göndərilib. Həll 12:00-da təqdim edilib. İlk fərdi cavab müddəti nə qədərdir?",["1 dəqiqə","75 dəqiqə","170 dəqiqə","95 dəqiqə"],3,"09:10-dan 10:45-dək 1 saat 35 dəqiqə keçir. Avtomatik bildiriş və həll vaxtı bu göstəriciyə daxil edilmir."],
+ ["Daxili qaydaya görə əvvəlcə ən çox əməkdaşın işini dərhal dayandıran problem həll edilir. Hansı müraciət birinci seçilməlidir?",["Bu gün işə başlayan 12 nəfər iş sisteminə daxil ola bilmir","40 nəfər gələn ayın təlim cədvəlini gözləyir","Bir əməkdaş bu gün hesabatını sistemə yükləyə bilmir","25 nəfər növbəti rübün seminarına qeydiyyat tarixini soruşur"],0,"12 nəfərin işi hazırda dayanıb. Təlim və seminarla bağlı sorğular daha çox insana aid olsa da, onların cari işinə mane olmur."],
+ ["HR komandası 80 müraciətdən 60-nı ilk əlaqədə, 12-ni ikinci əlaqədə həll edib. Qalan 8 müraciət açıqdır. Daxil olan bütün müraciətlərin neçə faizi ilk əlaqədə həll edilib?",["60%","75%","83,3%","90%"],1,"Baza daxil olan 80 müraciətin hamısıdır. 60 ÷ 80 × 100 = 75%. Yalnız bağlananları götürsəydik, məxrəc 72 olardı."],
+ ["HR mütəxəssisi müraciəti təlim komandasına ötürür. Əməkdaşın eyni məlumatı yenidən izah etməməsi və işin sahibsiz qalmaması üçün hansı addım daha uyğundur?",["Müraciəti ümumi ünvana göndərib bağlamaq","Əməkdaşdan yeni müraciət açmasını istəmək","Problemi və görülən işləri qeyd edib yeni məsulu və növbəti cavab vaxtını təsdiqləmək","Yalnız müraciətin kateqoriyasını dəyişmək"],2,"Qısa tarixçə təkrar izahı azaldır. Yeni məsulun işi qəbul etməsi və cavab vaxtının razılaşdırılması izləməni asanlaşdırır."],
+ ["Komandanın üç açıq müraciəti müvafiq olaraq 1, 3 və 9 gündür gözləyir. Hesabatda yalnız bağlanmış müraciətlərin orta həll müddəti göstərilir. Gecikən açıq işləri görmək üçün nə əlavə edilməlidir?",["Açıq müraciətlərin neçə gündür gözlədiyini göstərən bölgü","Bağlanmış müraciətlərin kanallar üzrə sayı","Göndərilmiş cavabların orta uzunluğu","Həftə ərzində portala daxil olanların sayı"],0,"Açıq işlər bağlanmış müraciətlərin ortalamasına düşmür. Gözləmə müddətləri üzrə bölgü 9 gündür açıq qalan işi üzə çıxarır."],
+ ["Bir ayda bağlanan 50 müraciətin 6-sı növbəti 7 gündə yenidən açılıb. Bu 6 müraciətdən biri həmin müddətdə iki dəfə açılıb. Ən azı bir dəfə yenidən açılmış unikal müraciətlərin payı nədir?",["7%","14%","6%","12%"],3,"Hər müraciət bir dəfə sayılır. 6 ÷ 50 × 100 = 12%. Açılma hadisələrinin sayı isə 7-dir."],
+ ["Təlim portalında yeni təlimat yerləşdirilib. Əvvəlki ay 200 qeydiyyat cəhdinə 30 yardım müraciəti, sonrakı ay 400 cəhdə 40 müraciət düşüb. Hər 100 cəhdə düşən müraciət sayı necə dəyişib?",["10-dan 15-ə yüksəlib","15-dən 10-a enib","30-dan 40-a yüksəlib","Hər iki ay 10 olub"],1,"30 ÷ 200 × 100 = 15, 40 ÷ 400 × 100 = 10. Cəhd başına müraciət azalıb. Bu müqayisə azalmanın səbəbini təkbaşına sübut etmir."],
+ ["HR komandası orta bağlanma müddətini azaldıb, amma əməkdaşlar problemin həll olunmadığını yazırlar. Müraciətlərin vaxtından əvvəl bağlanıb-bağlanmadığını necə yoxlamaq olar?",["Ən sürətli mütəxəssisin nəticəsini hamıya hədəf qoymaq","Yalnız gündə bağlanan müraciətləri saymaq","Bağlanmış işlərdən təsadüfi nümunə seçib həlli əməkdaşlarla dəqiqləşdirmək və təkrar müraciətləri yoxlamaq","Avtomatik cavabların göndərilmə vaxtını müqayisə etmək"],2,"Əməkdaşın təsdiqi və eyni problemlə bağlı təkrar əlaqə həllin keyfiyyətini yoxlamağa kömək edir. Bağlanma sürəti bunu ayrıca göstərmir."]
+]);
+select.replaceChildren(...topics.map((name,i)=>new Option(name+' · '+tests[i].length+(tests[i].length>20?' sualdan 20-si':' sual'),String(i))));
 const summary=document.createElement('p');
-summary.textContent=topics.length+' mövzu · Cəmi '+tests.flat().length+' sual · Hər cəhddə təsadüfi 20 sual';
+summary.textContent=topics.length+' mövzu · Cəmi '+tests.flat().length+' sual · Əsas testlərdə təsadüfi 20 sual, qısa testdə 10 sual';
 select.closest('label').before(summary);
 function shuffleOptions(list){
  const result=[...list];
@@ -426,7 +439,7 @@ function begin(items,graded=false){
  });
  render();
 }
-function start(){begin(sample(tests[select.selectedIndex],20),true)}
+function start(){const bank=tests[select.selectedIndex];begin(sample(bank,Math.min(20,bank.length)),true)}
 select.selectedIndex=Math.min(topics.length-1,Math.max(0,parseInt(new URLSearchParams(location.search).get('topic'))||0));
 select.onchange=start;start();
 }

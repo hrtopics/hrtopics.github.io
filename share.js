@@ -152,6 +152,7 @@ function init(){
  });
  const article=$('article');
  if(article)add(article,()=>[$('h1',article)?.textContent||title,location.pathname]);
+ all('.igItem').forEach(el=>add($('.igActions',el),()=>[$('h3',el).textContent,$('.igOpen',el).href,$('img',el).src]));
  const albums=$('#albums');
  function albumButtons(){
   all('#albums .album').forEach(a=>{

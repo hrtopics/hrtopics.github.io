@@ -290,7 +290,7 @@ function offerCertificate(topic,points,total,parent=el("question"),courseEN=""){
   const en=form.querySelector('select').selectedIndex===1;
   const id='HR-'+crypto.randomUUID().slice(0,18).toUpperCase();
   const url='https://hrtopics.github.io/yoxla.html#'+id;
-  const title=en?courseEN||['HR Analytics','Leadership and Management','Recruitment and Selection','Onboarding','Performance Management','Learning and Development','Compensation and Rewards','Workforce Planning','Employee Engagement and Motivation','HR Ethics and Data Management','HR Request Management'][topics.indexOf(topic)]||topic:topic;
+  const title=en?courseEN||['HR Analytics','Leadership and Management','Recruitment and Selection','Onboarding','Performance Management','Learning and Development','Compensation and Rewards','Workforce Planning','Employee Engagement and Motivation','HR Ethics and Data Management','HR Request Management','Shift Scheduling'][topics.indexOf(topic)]||topic:topic;
   const canvas=document.createElement('canvas');
   canvas.width=2382;canvas.height=1684;
   const c=canvas.getContext('2d');
@@ -383,9 +383,29 @@ tests.push([
  ["Təlim portalında yeni təlimat yerləşdirilib. Əvvəlki ay 200 qeydiyyat cəhdinə 30 yardım müraciəti, sonrakı ay 400 cəhdə 40 müraciət düşüb. Hər 100 cəhdə düşən müraciət sayı necə dəyişib?",["10-dan 15-ə yüksəlib","15-dən 10-a enib","30-dan 40-a yüksəlib","Hər iki ay 10 olub"],1,"30 ÷ 200 × 100 = 15, 40 ÷ 400 × 100 = 10. Cəhd başına müraciət azalıb. Bu müqayisə azalmanın səbəbini təkbaşına sübut etmir."],
  ["HR komandası orta bağlanma müddətini azaldıb, amma əməkdaşlar problemin həll olunmadığını yazırlar. Müraciətlərin vaxtından əvvəl bağlanıb-bağlanmadığını necə yoxlamaq olar?",["Ən sürətli mütəxəssisin nəticəsini hamıya hədəf qoymaq","Yalnız gündə bağlanan müraciətləri saymaq","Bağlanmış işlərdən təsadüfi nümunə seçib həlli əməkdaşlarla dəqiqləşdirmək və təkrar müraciətləri yoxlamaq","Avtomatik cavabların göndərilmə vaxtını müqayisə etmək"],2,"Əməkdaşın təsdiqi və eyni problemlə bağlı təkrar əlaqə həllin keyfiyyətini yoxlamağa kömək edir. Bağlanma sürəti bunu ayrıca göstərmir."]
 ]);
-select.replaceChildren(...topics.map((name,i)=>new Option((name==='HR müraciətlərinin idarə edilməsi'?'HR müraciətləri':name)+' · '+tests[i].length+(tests[i].length>20?' sualdan 20-si':' sual'),String(i))));
+topics.push('Növbə cədvəlinin planlaşdırılması');
+tests.push([
+ ["Saat 10-dan 12-dək hər an 6 əməkdaş lazımdır. İlk saatda 5, ikinci saatda 7 nəfər işləyir. İşləri başqa saata keçirmək olmur. Hansı nəticə doğrudur?",["İki saatın tələbatı tam ödənir","İlk saatda bir nəfər çatışmır","Hər iki saatda bir nəfər çatışmır"],1,"Orta hesabla 6 nəfər işləsə də, saat 10-dan 11-dək cəmi 5 nəfər var. Sonrakı saatın əlavə əməkdaşı həmin boşluğu doldurmur."],
+ ["Növbədə 8 nəfər var. Xidmət üçün daim azı 6 nəfər iş başında qalmalıdır. Başqa işi olan yoxdursa, eyni anda ən çox neçə nəfər fasiləyə çıxa bilər?",["2","3","6"],0,"8 − 6 = 2. Üç nəfər fasiləyə çıxsa, xidmətdə yalnız 5 nəfər qalar."],
+ ["Eyni vaxtda iki kassir və bir anbar işçisi lazımdır. İki nəfər yalnız kassada, üçüncü şəxs hər iki sahədə işləyə bilir. Hər kəs bir işi görür. Hər iki işi bacaran əməkdaş hara təyin edilməlidir?",["İkinci kassaya","Ehtiyat heyətə","Anbara"],2,"İki kassanın hər birini bir kassir idarə edə bilər. Anbarda işləyə bilən yeganə şəxs üçüncü əməkdaşdır."],
+ ["Bir saatda 85 sənəd yoxlanmalıdır. Hər əməkdaş saatda ən çox 20 sənəd yoxlayır. Bütün sənədlər hazırdır. İşi vaxtında bitirmək üçün ən azı neçə nəfər lazımdır?",["4","5","6"],1,"4 nəfər ən çox 80 sənəd yoxlayır. Qalan 5 sənəd üçün beşinci əməkdaş lazımdır."],
+ ["Səhər növbəsində 9, axşam növbəsində 8 nəfər qeyd olunub. Üç əməkdaş hər iki siyahıdadır. Gün ərzində neçə fərqli şəxs işləyəcək?",["14","17","11"],0,"9 + 8 − 3 = 14. Hər iki siyahıdakı üç nəfər cəmdə iki dəfə sayıldığı üçün onları bir dəfə çıxırıq."],
+ ["Birinci komanda saat 15:00-da işi bitirir. Təhvil zamanı hər iki komanda 20 dəqiqə birlikdə işləməlidir. İkinci komanda ən gec nə vaxt başlamalıdır?",["15:20","15:00","14:40"],2,"Saat 14:40-dan 15:00-dək komandalar 20 dəqiqə birlikdə işləyə bilər."],
+ ["Bir həftə üçün nəzərdə tutulan 40 növbə yerindən 36-sına əməkdaş təyin edilib. Təminat hədəfi 95%-dir. Hədəfə çatmaq üçün daha neçə yer doldurulmalıdır?",["4","2","3"],1,"40 × 0,95 = 38. Artıq 36 yer doludur. 38 − 36 = 2."],
+ ["Şənbə günü 4 nəfər lazımdır və 4 nəfər planlaşdırılıb. Bazar günü 3 nəfər lazımdır və 5 nəfər planlaşdırılıb. Hamı eyni işi görür. Bir nəfər bazar növbəsini şənbədəki həmkarı ilə dəyişsə, bazar günü neçə nəfər artıq olacaq?",["1","0","2"],2,"Qarşılıqlı dəyişmə zamanı hər gün bir nəfər gedir, biri gəlir. Bazar günü yenə 5 nəfər işləyir və tələbatdan 2 nəfər artıq qalır."],
+ ["İki saatlıq dövrdə ilk 30 dəqiqə üçün 4, qalan 90 dəqiqə üçün 2 əməkdaş tələb olunur. Ümumi tələbat neçə nəfər-saatdır?",["5","6","8"],0,"İlk yarım saat üçün 4 × 0,5 = 2, sonrakı dövr üçün 2 × 1,5 = 3 nəfər-saat lazımdır. Cəmi 5 nəfər-saat edir."],
+ ["Cədvəldə 12 nəfər var. Onlardan 3-ü təlimdə, 2-si başqa filialdadır. Başqa filialdakılardan biri orada təlim keçir və hər iki siyahıya daxildir. Hazırda əsas filialda neçə nəfər xidmət göstərə bilər?",["7","9","8"],2,"Xidmətə çıxa bilməyən fərqli əməkdaşların sayı 3 + 2 − 1 = 4-dür. Əsas filialda 12 − 4 = 8 nəfər qalır."]
+]);
+const quickLinks=el('quiz').querySelector('a[href*="?topic=10"]')?.parentElement;
+if(quickLinks){
+ const link=document.createElement('a');
+ link.href='/testler.html?topic=11#quiz';
+ link.textContent='Qısa test · Növbə cədvəlinin planlaşdırılması · 10 sual';
+ quickLinks.append(link);
+}
+select.replaceChildren(...topics.map((name,i)=>new Option((name==='HR müraciətlərinin idarə edilməsi'?'HR müraciətləri':name==='Növbə cədvəlinin planlaşdırılması'?'Növbə planı':name)+' · '+tests[i].length+(tests[i].length>20?' sualdan 20-si':' sual'),String(i))));
 const summary=document.createElement('p');
-summary.textContent=topics.length+' mövzu · Cəmi '+tests.flat().length+' sual · Əsas testlərdə təsadüfi 20 sual, qısa testdə 10 sual';
+summary.textContent=topics.length+' mövzu · Cəmi '+tests.flat().length+' sual · Əsas testlərdə təsadüfi 20 sual, qısa testlərdə 10 sual';
 select.closest('label').before(summary);
 function shuffleOptions(list){
  const result=[...list];
